@@ -4,24 +4,15 @@ import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import {
   ArrowRight,
+  Check,
   CloudCog,
   FileText,
   MessageSquareText,
+  Search,
   ShieldCheck,
   Sparkles,
+  X,
 } from 'lucide-react';
-import {
-  SiConfluence,
-  SiConfluenceHex,
-  SiGithub,
-  SiGithubHex,
-  SiGoogledrive,
-  SiGoogledriveHex,
-  SiJira,
-  SiJiraHex,
-  SiNotion,
-  SiNotionHex,
-} from '@icons-pack/react-simple-icons';
 
 import {
   NotrixDemoDialog,
@@ -92,97 +83,236 @@ const steps = [
   {
     title: 'Ask',
     body: 'Ask Notrix a question in Slack, in plain language, the way you would ask a teammate.',
-    visual: 'Why did we change the onboarding flow?',
   },
   {
     title: 'Search',
     body: 'Notrix searches the sources you connected. The search runs inside your own AWS account.',
-    visual: 'Searching connected sources…',
   },
   {
     title: 'Check',
     body: 'Only passages that support the answer are kept. If nothing does, Notrix says so instead of guessing.',
-    visual: '2 sources support an answer',
   },
   {
     title: 'Answer',
     body: 'A short answer is written by the AI model you choose, and every source it used is cited.',
-    visual: 'Answer ready · 2 sources cited',
   },
   {
     title: 'Remember',
     body: 'Useful facts become memory suggestions. An administrator approves them, and they go stale when the source changes.',
-    visual: 'Memory suggested for approval',
   },
-];
+] as const;
 
 const STEP_MS = 6000;
 
-// [angle in degrees, orbit radius as % of the card, logo]
-const orbitLogos = [
-  [
-    215,
-    38,
-    <Image
-      key="slack"
-      src="/static/images/integrations/slack.svg"
-      alt=""
-      width={28}
-      height={28}
-      className="size-7"
-    />,
-  ],
-  [
-    272,
-    38,
-    <SiGoogledrive key="drive" color={SiGoogledriveHex} className="size-7" />,
-  ],
-  [325, 38, <SiJira key="jira" color={SiJiraHex} className="size-7" />],
-  [
-    135,
-    27,
-    <SiConfluence
-      key="confluence"
-      color={SiConfluenceHex}
-      className="size-7"
-    />,
-  ],
-  [
-    80,
-    38,
-    <SiNotion
-      key="notion"
-      color={SiNotionHex}
-      className="size-7 dark:invert"
-    />,
-  ],
-  [
-    35,
-    38,
-    <SiGithub
-      key="github"
-      color={SiGithubHex}
-      className="size-7 dark:invert"
-    />,
-  ],
-] as const;
+function StageConsoleBody({ active }: { active: number }) {
+  if (active === 0) {
+    return (
+      <div className="space-y-4">
+        <div className="rounded-xl border border-neutral-200 bg-white p-4">
+          <div className="flex items-center justify-between gap-2 text-xs text-neutral-500">
+            <span className="font-semibold text-neutral-900">Mila Costa</span>
+            <span className="font-mono text-[11px]">#product · 10:14 AM</span>
+          </div>
+          <p className="mt-2.5 text-sm leading-6 text-neutral-800">
+            <span className="font-semibold text-secondary-700">@Notrix</span>{' '}
+            why did we change the onboarding flow?
+          </p>
+        </div>
 
-const orbitDots = [
-  [245, 38],
-  [180, 38],
-  [355, 38],
-  [300, 27],
-  [60, 27],
-] as const;
+        <div className="space-y-2 rounded-xl border border-neutral-200 bg-white p-3.5 text-xs">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-neutral-500">Caller identity</span>
+            <span className="font-mono text-[11px] font-medium text-neutral-800">
+              Mila Costa · Member
+            </span>
+          </div>
+          <div className="flex items-center justify-between gap-2 border-t border-neutral-200 pt-2">
+            <span className="text-neutral-500">Allowed scope</span>
+            <span className="font-mono text-[11px] font-medium text-secondary-700">
+              Shared + #product sources
+            </span>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
-function orbitPosition(angle: number, radius: number) {
-  const radians = (angle * Math.PI) / 180;
-  // Rounded so server and browser trig agree (avoids a hydration mismatch).
-  const round = (value: number) => Math.round(value * 1000) / 1000;
-  return {
-    left: `${round(50 + radius * Math.cos(radians))}%`,
-    top: `${round(50 + radius * Math.sin(radians))}%`,
-  };
+  if (active === 1) {
+    return (
+      <div className="space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-700">
+            <Search className="size-3.5 text-secondary-700" aria-hidden="true" />
+            Hybrid retrieval inside your AWS VPC
+          </span>
+          <span className="rounded border border-neutral-200 bg-white px-2 py-0.5 font-mono text-[10.5px] text-neutral-600">
+            140 ms
+          </span>
+        </div>
+
+        <ul className="space-y-2">
+          {[
+            ['Google Drive · Pilot Retro — Mar 12', '4 matches'],
+            ['Slack · #product & #onboarding', '3 matches'],
+            ['Notion · Onboarding Spec (2024)', '1 match'],
+            ['Jira · ENG-204 Setup flow', '2 matches'],
+          ].map(([source, count]) => (
+            <li
+              key={source}
+              className="flex items-center justify-between gap-3 rounded-lg border border-neutral-200 bg-white px-3.5 py-2.5 text-xs"
+            >
+              <span className="truncate font-medium text-neutral-800">{source}</span>
+              <span className="shrink-0 font-mono text-[11px] font-medium text-secondary-700">
+                {count}
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        <p className="font-mono text-[11px] text-neutral-500">
+          pgvector + lexical search · Private RDS subnet · Zero external storage
+        </p>
+      </div>
+    );
+  }
+
+  if (active === 2) {
+    return (
+      <div className="space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-xs font-medium text-neutral-700">
+            Evidence &amp; recency verification
+          </span>
+          <span className="font-mono text-[11px] text-neutral-500">
+            2 kept · 1 filtered
+          </span>
+        </div>
+
+        <ul className="space-y-2.5">
+          {[
+            {
+              title: 'Pilot Retro — Mar 12',
+              status: 'Verified · 0.94',
+              kept: true,
+            },
+            {
+              title: '#product thread — Mar 14',
+              status: 'Verified · 0.91',
+              kept: true,
+            },
+            {
+              title: 'Onboarding Spec (2024)',
+              status: 'Superseded',
+              kept: false,
+            },
+          ].map((row) => (
+            <li
+              key={row.title}
+              className="flex items-center justify-between gap-3 rounded-xl border border-neutral-200 bg-white px-3.5 py-3 text-xs"
+            >
+              <span
+                className={
+                  row.kept
+                    ? 'font-medium text-neutral-900'
+                    : 'text-neutral-500 line-through decoration-neutral-400'
+                }
+              >
+                {row.title}
+              </span>
+              <span
+                className={`inline-flex shrink-0 items-center gap-1 rounded border px-2 py-0.5 font-mono text-[10.5px] font-medium ${
+                  row.kept
+                    ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300'
+                    : 'border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300'
+                }`}
+              >
+                {row.kept ? (
+                  <Check className="size-3" aria-hidden="true" />
+                ) : (
+                  <X className="size-3" aria-hidden="true" />
+                )}
+                {row.status}
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        <p className="text-xs text-neutral-500">
+          If no passage supports an answer, Notrix abstains instead of guessing.
+        </p>
+      </div>
+    );
+  }
+
+  if (active === 3) {
+    return (
+      <div className="space-y-3">
+        <div className="space-y-3 rounded-xl border border-neutral-200 bg-white p-4">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-semibold text-neutral-950">Notrix</span>
+              <span className="rounded bg-neutral-100 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-neutral-600">
+                APP
+              </span>
+            </div>
+            <span className="font-mono text-[11px] text-secondary-700">Cited answer</span>
+          </div>
+
+          <p className="text-sm leading-6 text-neutral-800">
+            Onboarding was simplified on March 12 after pilot feedback showed drop-offs during manual IAM key entry{' '}
+            <span className="font-mono text-xs font-semibold text-secondary-700">[1]</span>.
+            The flow now uses two CloudFormation stacks{' '}
+            <span className="font-mono text-xs font-semibold text-secondary-700">[2]</span>.
+          </p>
+
+          <div className="flex flex-wrap gap-2 pt-1">
+            <span className="rounded border border-secondary-200 bg-secondary-50 px-2 py-0.5 font-mono text-[11px] font-medium text-secondary-800">
+              [1] Pilot Retro · Mar 12
+            </span>
+            <span className="rounded border border-secondary-200 bg-secondary-50 px-2 py-0.5 font-mono text-[11px] font-medium text-secondary-800">
+              [2] #product · Mar 14
+            </span>
+          </div>
+        </div>
+
+        <p className="font-mono text-[11px] text-neutral-500">
+          Secret redaction: Passed · Model: Amazon Bedrock (us-east-1)
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-3">
+      <div className="space-y-3 rounded-xl border border-neutral-200 bg-white p-4">
+        <div className="flex items-center justify-between gap-2">
+          <span className="rounded border border-secondary-200 bg-secondary-50 px-2 py-0.5 font-mono text-[10.5px] font-semibold uppercase text-secondary-800">
+            Proposed decision
+          </span>
+          <span className="font-mono text-[11px] text-neutral-500">
+            Exact quote verified
+          </span>
+        </div>
+
+        <p className="text-sm font-medium leading-6 text-neutral-950">
+          Workspace setup uses two CloudFormation stacks instead of manual AWS IAM keys.
+        </p>
+
+        <p className="border-l-2 border-secondary-500 pl-3 text-xs leading-5 text-neutral-600">
+          “Switched onboarding to two CloudFormation stacks to eliminate manual IAM key setup.” — Pilot Retro
+        </p>
+
+        <div className="flex items-center gap-2 pt-1">
+          <span className="rounded-lg bg-neutral-950 px-3 py-1.5 text-xs font-semibold text-white">
+            Approve memory
+          </span>
+          <span className="rounded-lg border border-neutral-200 bg-neutral-50 px-3 py-1.5 text-xs font-medium text-neutral-600">
+            Reject
+          </span>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 function HowNotrixWorks() {
@@ -200,20 +330,22 @@ function HowNotrixWorks() {
   }, [active, auto]);
 
   return (
-    <div className="relative overflow-hidden rounded-2xl bg-secondary-50/60 ring-1 ring-secondary-100">
+    <div className="overflow-hidden rounded-3xl border border-neutral-200 bg-white">
       <style>{`
         @keyframes notrix-step { from { width: 0 } to { width: 100% } }
         .notrix-step-bar { animation: notrix-step ${STEP_MS}ms linear forwards; }
         @media (prefers-reduced-motion: reduce) { .notrix-step-bar { animation: none; } }
       `}</style>
-      <NotrixRibbon className="pointer-events-none absolute bottom-0 right-0 h-[55%] w-full opacity-90 lg:h-[80%] lg:w-[65%]" />
 
-      <div className="relative grid gap-12 p-6 sm:p-10 lg:grid-cols-2 lg:items-center lg:gap-16 lg:p-16">
+      <div className="grid gap-10 p-6 sm:p-10 lg:grid-cols-[0.9fr_1.15fr] lg:items-center lg:gap-12 lg:p-12">
         <div>
-          <h2 className="text-3xl font-semibold tracking-[-0.015em] text-neutral-950 sm:text-4xl">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-secondary-700">
+            Request lifecycle
+          </p>
+          <h2 className="mt-2 text-3xl font-semibold tracking-[-0.02em] text-neutral-950 sm:text-4xl">
             How Notrix works
           </h2>
-          <ol className="mt-10 lg:mt-14">
+          <ol className="mt-8 lg:mt-10">
             {steps.map((step, index) => {
               const open = index === active;
               return (
@@ -230,7 +362,7 @@ function HowNotrixWorks() {
                       className={`flex w-full items-center gap-6 rounded py-4 text-left ${notrixFocusRing}`}
                     >
                       <span
-                        className={`w-6 text-sm font-semibold tabular-nums ${open ? 'text-secondary-700' : 'text-neutral-500'}`}
+                        className={`w-6 font-mono text-sm font-semibold tabular-nums ${open ? 'text-secondary-700' : 'text-neutral-500'}`}
                       >
                         {String(index + 1).padStart(2, '0')}
                       </span>
@@ -252,7 +384,7 @@ function HowNotrixWorks() {
                     {open && (
                       <div
                         key={`${active}-${auto}`}
-                        className={`h-full bg-gradient-to-r from-[#3157e8] to-[#3b82f6] ${auto ? 'notrix-step-bar' : 'w-full'}`}
+                        className={`h-full bg-secondary-600 ${auto ? 'notrix-step-bar' : 'w-full'}`}
                       />
                     )}
                   </div>
@@ -262,30 +394,43 @@ function HowNotrixWorks() {
           </ol>
         </div>
 
-        <div
-          aria-hidden="true"
-          className={`relative mx-auto aspect-square w-full max-w-[520px] ${notrixGlassInnerClass}`}
-        >
-          <div className="absolute inset-[12%] rounded-full border border-neutral-300/80" />
-          <div className="absolute inset-[23%] rounded-full border border-neutral-300/80" />
-          {orbitDots.map(([angle, radius]) => (
-            <span
-              key={`${angle}-${radius}`}
-              style={orbitPosition(angle, radius)}
-              className="absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-neutral-400 bg-white"
-            />
-          ))}
-          {orbitLogos.map(([angle, radius, logo]) => (
-            <span
-              key={`${angle}-${radius}`}
-              style={orbitPosition(angle, radius)}
-              className="absolute flex size-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-neutral-200 bg-white shadow-lg shadow-neutral-300/40 sm:size-14"
-            >
-              {logo}
+        {/* Concrete Stage Console Window */}
+        <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-50 shadow-sm">
+          <div className="flex items-center justify-between gap-3 border-b border-neutral-200 bg-neutral-100/70 px-4 py-3">
+            <span className="inline-flex items-center gap-2 font-mono text-[11px] font-medium text-neutral-700">
+              <span className="size-2 rounded-full bg-emerald-500" aria-hidden="true" />
+              notrix-vpc-prod
             </span>
-          ))}
-          <div className="absolute left-1/2 top-1/2 w-[64%] -translate-x-1/2 -translate-y-1/2 rounded-xl border border-neutral-200 bg-white px-4 py-3 text-center text-sm text-neutral-900 shadow-[0_12px_32px_rgba(0,0,0,0.07)] sm:text-base">
-            {steps[active].visual}
+            <span className="rounded border border-neutral-200 bg-white px-2 py-0.5 font-mono text-[10.5px] font-semibold text-secondary-700">
+              STEP 0{active + 1} / 05 · {steps[active].title.toUpperCase()}
+            </span>
+          </div>
+
+          <div className="flex min-h-[300px] flex-col justify-center p-5 sm:p-6">
+            <StageConsoleBody active={active} />
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-1 border-t border-neutral-200 bg-neutral-100/70 px-3 py-2.5">
+            {steps.map((step, index) => {
+              const current = index === active;
+              return (
+                <button
+                  key={step.title}
+                  type="button"
+                  onClick={() => {
+                    setActive(index);
+                    setAuto(false);
+                  }}
+                  className={`rounded-md px-2.5 py-1 text-xs transition-colors ${notrixFocusRing} ${
+                    current
+                      ? 'border border-neutral-200 bg-white font-semibold text-secondary-700 shadow-sm'
+                      : 'text-neutral-600 hover:text-neutral-950'
+                  }`}
+                >
+                  {step.title}
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>

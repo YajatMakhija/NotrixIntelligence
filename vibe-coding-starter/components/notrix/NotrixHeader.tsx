@@ -52,12 +52,12 @@ export function NotrixHeader() {
                 }
               : undefined
           }
-          className="relative mx-auto flex h-14 w-full max-w-5xl items-center justify-between gap-3 rounded-2xl border border-neutral-200/80 border-b-neutral-300/80 bg-white/95 px-4 shadow-xl shadow-neutral-300/25 backdrop-blur-md sm:px-6"
+          className="relative mx-auto flex h-14 w-full max-w-5xl items-center justify-between gap-3 rounded-2xl border border-neutral-200/90 bg-white/95 px-4 shadow-sm shadow-neutral-900/[0.04] backdrop-blur-md sm:px-6"
         >
       <Link
         href="/"
         aria-label="Notrix home"
-        className="flex shrink-0 items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2"
+        className="flex shrink-0 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2"
       >
         <span
           className="relative size-9 overflow-hidden rounded-lg bg-white"
@@ -66,11 +66,15 @@ export function NotrixHeader() {
           <Image
             src="/static/images/notrix-logo.png"
             alt=""
-            width={1254}
-            height={1254}
+            width={64}
+            height={64}
+            sizes="64px"
             priority
             className="absolute -top-2 left-1/2 size-16 max-w-none -translate-x-1/2 object-contain dark:invert"
           />
+        </span>
+        <span className="text-[15px] font-semibold tracking-[-0.015em] text-neutral-950">
+          Notrix
         </span>
       </Link>
 

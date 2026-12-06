@@ -5,38 +5,60 @@ import { NotrixFooter } from '@/components/notrix/NotrixFooter';
 import { NotrixHeader } from '@/components/notrix/NotrixHeader';
 import {
   NotrixGlassFrame,
-  NotrixRibbon,
   notrixCtaClass,
   notrixEyebrowClass,
-  notrixGlassCardClass,
+  notrixSecondaryCtaClass,
   notrixWashClass,
 } from '@/components/notrix/NotrixTheme';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/components/shared/ui/accordion';
+import { notrixSignupUrl } from '@/data/notrix/landing';
 
-// Plan contents are shipped features (companybrain phase 1 and 2). No AWS dollar figures are
-// shown to customers; we estimate them per team on the demo call.
-const included = [
-  'Ask in Slack and on the web, with cited answers',
-  'Slack and document sources you choose',
+const knowledgeItems = [
+  'Ask in Slack and on the web with inline citations',
+  'All 10 connectors plus PDF, Office & Markdown uploads',
   'Answers only from evidence, or an honest “no source”',
-  'Company memory you approve, edit and correct',
-  'Decision register and owner notes',
-  'Corrections, feedback and a trust scorecard',
-  'Suspend or delete sources, with a deletion receipt',
-  'Runs in your own AWS account, set up from the dashboard',
+  'Governed company memory with owner approvals & history',
+] as const;
+
+const controlItems = [
+  'Runs privately inside your own AWS VPC',
+  'Amazon Bedrock by default, or your own OpenAI / Anthropic key',
+  'Read-only MCP access for Claude Desktop & Cursor',
+  'Permission-scoped retrieval, audit logs & deletion receipts',
 ] as const;
 
 const directCosts = [
-  [Cloud, 'Your AWS storage and hosting', 'The storage, database and compute Notrix uses are billed by AWS in your own account, at AWS prices.'],
-  [Sparkles, 'Your AI API key', 'Answers use your own Anthropic or OpenAI API key, so model usage is billed by the provider directly, at their prices.'],
-  [Calculator, 'Estimated up front', 'On the demo call we estimate both for your team size and sources, before you install anything.'],
+  {
+    icon: Cloud,
+    tag: 'Billed by AWS',
+    title: 'Your AWS storage & compute',
+    body: 'RDS PostgreSQL + pgvector, S3 object storage, and isolated private compute are billed directly in your AWS account at standard AWS prices.',
+  },
+  {
+    icon: Sparkles,
+    tag: '0% markup',
+    title: 'Amazon Bedrock or BYOK',
+    body: 'Uses Amazon Bedrock inside your AWS region by default, or your own Anthropic or OpenAI API key under your own provider agreement.',
+  },
+  {
+    icon: Calculator,
+    tag: 'Estimated up front',
+    title: 'Transparent sizing up front',
+    body: 'On a short walkthrough call we estimate monthly AWS and model usage for your team size and sources before you install anything.',
+  },
 ] as const;
 
 const faqs = [
-  ['Is the price per person?', 'No. Notrix is $200 a month for your workspace, billed monthly.'],
-  ['What else do we pay for?', 'Two things, paid directly and never through Notrix: your AWS storage and hosting, billed by AWS in your own account, and AI usage on your own Anthropic or OpenAI API key, billed by that provider. Notrix adds no markup to either.'],
-  ['Why is it set up this way?', 'So your knowledge never leaves infrastructure you own. Your files live in your AWS account, and the AI provider bills you under your own agreement.'],
+  ['Is the price per person?', 'No. Notrix is $200 a month for your workspace, billed monthly, with unlimited seats.'],
+  ['What else do we pay for?', 'Two things, paid directly and never through Notrix: your AWS storage and hosting, billed by AWS in your own account, and AI usage via Amazon Bedrock or your own Anthropic or OpenAI API key. Notrix adds zero markup to either.'],
+  ['Why is it set up this way?', 'So your knowledge never leaves infrastructure you own. Your files live in your AWS account, and AI inference runs inside your account or under your own agreement.'],
   ['How do we start?', 'Create an account with Google or your work email, name your workspace and install Notrix in your AWS account from the dashboard. Prefer a walkthrough first? Book a demo.'],
-  ['Can we cancel?', 'Yes. And because everything runs in your AWS account, you can delete the whole installation yourself.'],
+  ['Can we cancel?', 'Yes. And because everything runs in your AWS account, you can delete the whole installation yourself anytime.'],
 ] as const;
 
 export function NotrixPricingPage() {
@@ -46,83 +68,189 @@ export function NotrixPricingPage() {
         <NotrixHeader />
       </div>
 
-      <section className="relative overflow-hidden">
-        <NotrixRibbon className="pointer-events-none absolute inset-x-0 bottom-0 h-[300px] w-full sm:h-[380px] lg:h-full" />
-        <div className="relative z-10 mx-auto max-w-[1344px] px-5 pb-40 pt-14 sm:px-6 sm:pb-48 sm:pt-20 md:px-8 lg:px-10 xl:px-12">
-          <p className={notrixEyebrowClass}>Pricing</p>
-          <h1 className="mt-6 max-w-xl text-balance text-4xl font-semibold leading-[1.1] tracking-[-0.015em] sm:text-5xl">
-            One plan. Everything included.
-          </h1>
-          <p className="mt-6 max-w-md text-lg leading-8 text-neutral-600">
-            A flat monthly price for your workspace. You pay AWS and your AI provider directly for what you use, with no markup.
+      {/* Hero */}
+      <section className={`px-5 pb-12 pt-14 text-center sm:px-6 sm:pt-20 ${notrixWashClass}`}>
+        <div className="mx-auto max-w-3xl">
+          <p className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3.5 py-1 text-xs font-medium text-neutral-700">
+            <span className="size-1.5 rounded-full bg-secondary-500" aria-hidden="true" />
+            <span>Transparent BYOC pricing</span>
           </p>
+          <h1 className="mt-5 text-balance text-4xl font-semibold leading-[1.08] tracking-[-0.025em] text-neutral-950 sm:text-5xl">
+            One plan.
+            <span className="text-secondary-700"> Everything included.</span>
+          </h1>
+          <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-neutral-600 sm:text-lg">
+            A flat monthly license for your workspace. AWS hosting and AI model usage stay directly in your AWS account, with zero markup.
+          </p>
+        </div>
+
+        {/* Flagship Single-Plan Frame */}
+        <div className="mt-10 text-left">
+          <NotrixGlassFrame
+            className="mx-auto max-w-5xl"
+            innerClassName="overflow-hidden bg-white"
+          >
+            <div
+              className="h-px w-full bg-gradient-to-r from-transparent via-secondary-500/60 to-transparent"
+              aria-hidden="true"
+            />
+            <div className="grid gap-8 p-6 sm:p-10 lg:grid-cols-[0.95fr_1.25fr] lg:gap-12">
+              {/* Left: Price & Actions */}
+              <div>
+                <span className="inline-flex rounded-full border border-secondary-200 bg-secondary-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wide text-secondary-800">
+                  Workspace Plan
+                </span>
+
+                <div className="mt-5 flex items-baseline gap-2">
+                  <span className="text-5xl font-semibold tracking-[-0.03em] text-primary-950 sm:text-6xl">
+                    $200
+                  </span>
+                  <span className="text-base text-neutral-500">/ month</span>
+                </div>
+
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {['Unlimited seats', 'All 10 connectors', 'Your AWS VPC'].map((pill) => (
+                    <span
+                      key={pill}
+                      className="rounded-md border border-neutral-200 bg-neutral-50 px-2.5 py-1 font-mono text-[11px] text-neutral-700"
+                    >
+                      {pill}
+                    </span>
+                  ))}
+                </div>
+
+                <p className="mt-4 text-sm leading-6 text-neutral-600">
+                  Flat per-workspace license, billed monthly. Deploy in your AWS account in under 15 minutes.
+                </p>
+
+                <div className="mt-7 flex flex-col gap-2.5 sm:flex-row">
+                  <a href={notrixSignupUrl} className={`${notrixCtaClass} whitespace-nowrap`}>
+                    Get started <ArrowRight className="size-4" aria-hidden="true" />
+                  </a>
+                  <NotrixDemoTrigger className={`${notrixSecondaryCtaClass} whitespace-nowrap`}>
+                    Book a demo
+                  </NotrixDemoTrigger>
+                </div>
+
+                <p className="mt-4 text-xs text-neutral-500">
+                  Cancel anytime · Delete your stack whenever you want.
+                </p>
+              </div>
+
+              {/* Right: Grouped Capability Checklist */}
+              <div className="border-t border-neutral-200 pt-7 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+                <div>
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-secondary-700">
+                    Knowledge &amp; Memory
+                  </p>
+                  <ul className="mt-3.5 space-y-2.5 text-sm text-neutral-700">
+                    {knowledgeItems.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5">
+                        <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-secondary-50 text-secondary-700">
+                          <Check className="size-3" aria-hidden="true" />
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-6">
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-secondary-700">
+                    Cloud, Agents &amp; Control
+                  </p>
+                  <ul className="mt-3.5 space-y-2.5 text-sm text-neutral-700">
+                    {controlItems.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5">
+                        <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-secondary-50 text-secondary-700">
+                          <Check className="size-3" aria-hidden="true" />
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom Enterprise Strip */}
+            <div className="flex flex-col justify-between gap-3 border-t border-neutral-200 bg-neutral-50 px-6 py-4 sm:flex-row sm:items-center sm:px-10">
+              <p className="text-sm text-neutral-600">
+                Need multi-workspace rollout, custom SLA, or procurement paperwork?
+              </p>
+              <a
+                href="mailto:yajat@notrix.si"
+                className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-primary-950 transition-colors hover:text-secondary-700"
+              >
+                Talk to founder (yajat@notrix.si)
+                <ArrowRight className="size-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          </NotrixGlassFrame>
         </div>
       </section>
 
-      <main className="relative z-10 -mt-32 px-5 pb-20 sm:-mt-40 sm:px-6">
-        <NotrixGlassFrame className="mx-auto max-w-3xl" innerClassName="bg-white/85 p-6 sm:p-10">
-          <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
-            <div>
-              <h2 className="text-xl font-semibold text-primary-950">Notrix</h2>
-              <p className="mt-1 text-sm text-neutral-600">Shared memory infrastructure, in your own AWS account</p>
-              <p className="mt-6 flex items-baseline gap-1">
-                <span className="text-5xl font-semibold tracking-[-0.015em] text-primary-950">$200</span>
-                <span className="text-base text-neutral-600">/ month</span>
-              </p>
-              <p className="mt-2 text-sm text-neutral-500">Per workspace, billed monthly. Your AWS storage and AI API usage are paid directly to AWS and your AI provider.</p>
-              <NotrixDemoTrigger className={`mt-8 ${notrixCtaClass}`}>
-                Book a demo <ArrowRight className="size-4" aria-hidden="true" />
-              </NotrixDemoTrigger>
-            </div>
-            <ul className="grid gap-3 text-sm text-neutral-700 md:max-w-sm">
-              {included.map((item) => (
-                <li key={item} className="flex items-start gap-3">
-                  <Check className="mt-0.5 size-4 shrink-0 text-secondary-700" aria-hidden="true" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </NotrixGlassFrame>
-      </main>
-
-      <section className={`px-5 py-20 sm:px-6 sm:py-24 ${notrixWashClass}`}>
+      {/* Direct Infrastructure Cost Breakdown */}
+      <section className="border-y border-neutral-200 bg-neutral-50 px-5 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-5xl">
-          <div className="max-w-3xl">
+          <div className="max-w-2xl">
             <p className={notrixEyebrowClass}>Paid directly by you</p>
-            <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.015em] text-primary-950 sm:text-4xl">
-              Your AWS storage and your AI key. No markup.
+            <h2 className="mt-3 text-balance text-3xl font-semibold tracking-[-0.015em] text-primary-950 sm:text-4xl">
+              Your AWS account and your AI provider. Zero markup.
             </h2>
-            <p className="mt-5 text-base leading-7 text-neutral-600 sm:text-lg">
-              Notrix runs in your AWS account and answers with your own Anthropic or OpenAI API key, so these two costs
-              are billed to you by AWS and your AI provider, not by Notrix.
+            <p className="mt-4 text-base leading-7 text-neutral-600 sm:text-lg">
+              Notrix never resells compute or model tokens. Everything runs inside infrastructure you own and pay for directly at cost.
             </p>
           </div>
+
           <div className="mt-10 grid gap-4 md:grid-cols-3">
-            {directCosts.map(([Icon, title, body]) => (
-              <article key={title} className={`p-6 ${notrixGlassCardClass}`}>
-                <Icon className="size-5 text-secondary-700" aria-hidden="true" />
-                <h3 className="mt-4 font-semibold text-primary-950">{title}</h3>
-                <p className="mt-2 text-sm leading-6 text-neutral-600">{body}</p>
+            {directCosts.map(({ icon: Icon, tag, title, body }) => (
+              <article
+                key={title}
+                className="flex h-full flex-col justify-between rounded-2xl border border-neutral-200 bg-white p-6"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="flex size-9 items-center justify-center rounded-lg border border-neutral-200 bg-neutral-50 text-secondary-700">
+                      <Icon className="size-4" aria-hidden="true" />
+                    </span>
+                    <span className="rounded border border-neutral-200 bg-neutral-50 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-neutral-600">
+                      {tag}
+                    </span>
+                  </div>
+                  <h3 className="mt-4 font-semibold text-primary-950">{title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-neutral-600">{body}</p>
+                </div>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="px-5 py-20 sm:px-6 sm:py-24">
+      {/* Interactive FAQ Accordion */}
+      <section className="px-5 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-3xl">
           <h2 className="text-balance text-center text-3xl font-semibold tracking-[-0.015em] text-primary-950 sm:text-4xl">
             Questions about pricing
           </h2>
-          <dl className="mt-10 divide-y divide-neutral-200 border-y border-neutral-200">
-            {faqs.map(([question, answer]) => (
-              <div key={question} className="py-6">
-                <dt className="font-semibold text-primary-950">{question}</dt>
-                <dd className="mt-2 text-sm leading-6 text-neutral-600">{answer}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className="mt-10 rounded-2xl border border-neutral-200 bg-white px-5 sm:px-8">
+            <Accordion type="single" collapsible>
+              {faqs.map(([question, answer], index) => (
+                <AccordionItem
+                  key={question}
+                  value={`pricing-faq-${index}`}
+                  className="border-neutral-200"
+                >
+                  <AccordionTrigger className="min-h-16 text-left text-base font-semibold text-primary-950 hover:no-underline">
+                    {question}
+                  </AccordionTrigger>
+                  <AccordionContent className="max-w-2xl pb-5 text-sm leading-6 text-neutral-600">
+                    {answer}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
         </div>
       </section>
 

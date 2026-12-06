@@ -2,7 +2,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import {
   ArrowRight,
-  Boxes,
   Check,
   Cloud,
   Cpu,
@@ -33,16 +32,10 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/shared/ui/accordion';
-import { NotrixDemoTrigger } from '@/components/notrix/NotrixDemoDialog';
-import {
-  NotrixGlassFrame,
-  NotrixRibbon,
-  notrixGlassCardClass,
-  notrixWashClass,
-} from '@/components/notrix/NotrixTheme';
 import { NotrixByocSection } from '@/components/notrix/NotrixByocSection';
 import { NotrixCapabilitiesSection } from '@/components/notrix/NotrixCapabilitiesSection';
 import { NotrixMemorySection } from '@/components/notrix/NotrixMemorySection';
+import { NotrixReveal } from '@/components/notrix/NotrixReveal';
 
 const faqs = [
   [
@@ -51,7 +44,7 @@ const faqs = [
   ],
   [
     'Which sources can we connect?',
-    'Notrix has first-party connectors for Slack, Notion, Google Drive and Docs, GitHub, Jira, Salesforce, Microsoft Teams, SharePoint, Zendesk, Snowflake, SAP, AWS, and Google Cloud. REST APIs, webhooks, and MCP cover custom ingestion.',
+    'Slack, Google Drive, Notion, GitHub, Jira, Linear, Confluence, HubSpot, Salesforce and Zendesk, plus PDF, Office and Markdown file uploads. Your AI agents can also use Notrix memory through MCP.',
   ],
   [
     'Where is our knowledge stored?',
@@ -63,7 +56,7 @@ const faqs = [
   ],
   [
     'Which AI providers are involved?',
-    'The one you choose, with your own API key: Anthropic or OpenAI. Calls are made from your AWS account and billed to you by the provider. Your content is never sent to Notrix for processing.',
+    'By default, Amazon Bedrock inside your own AWS account, so nothing extra to sign up for. You can switch to your own Anthropic or OpenAI key at any time. Calls are made from your AWS account and billed to you. Your content is never sent to Notrix for processing.',
   ],
   [
     'Can we disconnect and delete our data?',
@@ -85,8 +78,8 @@ const awsResources = [
   ],
   [
     Cpu,
-    'Your own AI key',
-    'Answers use your Anthropic or OpenAI key, called from your account.',
+    'Your choice of AI',
+    'Amazon Bedrock in your account by default, or your own Anthropic or OpenAI key.',
   ],
   [
     Server,
@@ -108,122 +101,237 @@ const awsResources = [
 const integrations = [
   {
     name: 'Slack',
-    purpose: 'Ask and receive cited answers',
+    purpose: 'Cited answers & threads',
     icon: (
       <Image
         src="/static/images/integrations/slack.svg"
         alt=""
         width={28}
         height={28}
-        className="size-7"
+        className="size-6"
       />
     ),
   },
   {
     name: 'Google Drive',
-    purpose: 'Retrieve approved files',
-    icon: <SiGoogledrive color={SiGoogledriveHex} className="size-7" />,
+    purpose: 'Docs, Sheets & PDFs',
+    icon: <SiGoogledrive color={SiGoogledriveHex} className="size-6" />,
   },
   {
     name: 'Notion',
-    purpose: 'Use workspace knowledge',
-    icon: <SiNotion color={SiNotionHex} className="size-7 dark:invert" />,
+    purpose: 'Pages & team wikis',
+    icon: <SiNotion color={SiNotionHex} className="size-6 dark:invert" />,
   },
   {
     name: 'Confluence',
-    purpose: 'Search team documentation',
-    icon: <SiConfluence color={SiConfluenceHex} className="size-7" />,
+    purpose: 'Team spaces & specs',
+    icon: <SiConfluence color={SiConfluenceHex} className="size-6" />,
   },
   {
     name: 'Jira',
-    purpose: 'Understand project context',
-    icon: <SiJira color={SiJiraHex} className="size-7" />,
+    purpose: 'Issues & live context',
+    icon: <SiJira color={SiJiraHex} className="size-6" />,
   },
   {
     name: 'GitHub',
-    purpose: 'Connect issues and code context',
-    icon: <SiGithub color={SiGithubHex} className="size-7 dark:invert" />,
+    purpose: 'Repos, issues & PRs',
+    icon: <SiGithub color={SiGithubHex} className="size-6 dark:invert" />,
+  },
+  {
+    name: 'Linear',
+    purpose: 'Projects & cycles',
+    icon: (
+      <svg viewBox="0 0 24 24" className="size-6 shrink-0" aria-hidden="true">
+        <path
+          d="M2.6 13.7a9.6 9.6 0 0 0 7.7 7.7L2.6 13.7Zm-.5-2.9 11.1 11.1c.7-.1 1.4-.4 2-.7L2.8 8.8c-.3.6-.6 1.3-.7 2Zm1.7-4 13.4 13.4c.5-.4 1-.9 1.4-1.4L5.2 5.4c-.5.4-1 .9-1.4 1.4ZM7 4.1 19.9 17c1.2-1.8 1.9-3.9 1.9-6.2A9.8 9.8 0 0 0 12 1a9.7 9.7 0 0 0-5 3.1Z"
+          fill="#5E6AD2"
+        />
+      </svg>
+    ),
+  },
+  {
+    name: 'HubSpot',
+    purpose: 'Deals & CRM notes',
+    icon: (
+      <svg viewBox="0 0 24 24" className="size-6 shrink-0" aria-hidden="true">
+        <path
+          d="M17.6 9.2V6.6a1.9 1.9 0 1 0-1.8 0v2.6a4.7 4.7 0 0 0-2.3 1L8.4 6.3a2.2 2.2 0 1 0-1.1 1.5l5 3.8a4.7 4.7 0 0 0 .1 3.7l-1.9 1.9a2 2 0 1 0 1.3 1.3l1.9-1.9a4.7 4.7 0 1 0 3.9-7.4Zm-.9 6.6a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6Z"
+          fill="#FF7A59"
+        />
+      </svg>
+    ),
+  },
+  {
+    name: 'Salesforce',
+    purpose: 'Accounts & cases',
+    icon: (
+      <svg viewBox="0 0 24 24" className="size-6 shrink-0" aria-hidden="true">
+        <path
+          d="M9.9 5.5a4.5 4.5 0 0 1 4.1 2.6 3.7 3.7 0 0 1 5.1 3.4 3.3 3.3 0 0 1-.4 6.6H6.1a3.6 3.6 0 0 1-.8-7.1 4.3 4.3 0 0 1 4.6-5.5Z"
+          fill="#00A1E0"
+        />
+      </svg>
+    ),
+  },
+  {
+    name: 'Zendesk',
+    purpose: 'Help Center & tickets',
+    icon: (
+      <svg
+        viewBox="0 0 24 24"
+        className="size-6 shrink-0 text-[#03363D] dark:text-[#16C784]"
+        aria-hidden="true"
+      >
+        <path
+          d="M11 8.5V19H2.5L11 8.5Zm0-3.5a4.25 4.25 0 0 1-8.5 0H11Zm2 10.5V5h8.5L13 15.5Zm0 3.5a4.25 4.25 0 0 1 8.5 0H13Z"
+          fill="currentColor"
+        />
+      </svg>
+    ),
   },
 ] as const;
 
 export function NotrixHomeSections() {
   return (
     <>
-      <NotrixByocSection />
+      <NotrixReveal>
+        <NotrixByocSection />
+      </NotrixReveal>
 
-      <NotrixCapabilitiesSection />
+      <NotrixReveal>
+        <NotrixCapabilitiesSection />
+      </NotrixReveal>
 
-      <NotrixMemorySection />
+      <NotrixReveal>
+        <NotrixMemorySection />
+      </NotrixReveal>
 
       <section
         id="how-it-works"
-        className="scroll-mt-24 px-5 py-20 sm:px-6 sm:py-24"
+        className="scroll-mt-24 px-5 py-16 sm:px-6 sm:py-20"
       >
-        <div className="mx-auto max-w-6xl">
-          <div className="mx-auto max-w-3xl text-center">
+        <NotrixReveal className="mx-auto max-w-6xl">
+          <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-secondary-700">
               How it works
             </p>
             <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.015em] text-primary-950 sm:text-5xl">
               From scattered knowledge to shared understanding.
             </h2>
+            <p className="mt-4 text-base leading-7 text-neutral-600 sm:text-lg">
+              Deploy inside your AWS account, connect your tools with source permissions intact, and get cited answers across Slack and AI agents.
+            </p>
           </div>
 
-          <div className="relative mt-14 grid gap-8 md:grid-cols-3 md:gap-10">
-            {/* Circles sit at the left of each column on desktop, so the line runs from
-                circle 1's centre (20px in) to circle 3's centre (one column minus 20px from the right). */}
-            <div
-              className="absolute left-5 right-[calc((100%_-_5rem)/3_-_20px)] top-[19px] hidden h-0.5 overflow-hidden rounded-full bg-neutral-200 md:block"
-              aria-hidden="true"
-            >
-              {/* A blue-purple band that travels along the line from step 1 to step 3. */}
-              <span className="absolute inset-y-0 left-0 w-1/3 animate-[notrix-line-flow_3.5s_ease-in-out_infinite] bg-[linear-gradient(90deg,transparent,#3157e8,#3b82f6,transparent)] motion-reduce:hidden" />
-            </div>
-            {[
-              [
-                Boxes,
-                'Connect selected sources',
-                'Choose the systems and content your team wants Notrix to work with.',
-              ],
-              [
-                KeyRound,
-                'Carry access with the content',
-                'Source permissions are captured at ingestion and remain attached during retrieval.',
-              ],
-              [
-                FileCheck2,
-                'Ask and check the evidence',
-                'Get a concise answer and inspect the original sources behind it.',
-              ],
-            ].map(([Icon, title, body], index) => {
-              const StepIcon = Icon as typeof Boxes;
-              return (
-                <article
-                  key={title as string}
-                  className="relative text-center md:text-left"
-                >
-                  <span className="relative z-10 mx-auto flex size-10 items-center justify-center rounded-full notrix-light bg-[linear-gradient(135deg,#3157e8,#3b82f6)] text-sm font-semibold text-white ring-8 ring-white md:mx-0">
-                    {index + 1}
-                  </span>
-                  <StepIcon
-                    className="mx-auto mt-7 size-6 text-secondary-700 md:mx-0"
-                    aria-hidden="true"
-                  />
-                  <h3 className="mt-4 text-xl font-semibold text-primary-950">
-                    {title as string}
+          <div className="mt-12 grid gap-4 lg:grid-cols-3">
+            {/* Step 01 */}
+            <NotrixReveal delay={0}>
+              <article className="flex h-full flex-col justify-between rounded-2xl border border-neutral-200 bg-white p-6">
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-secondary-700">
+                      Step 01
+                    </span>
+                    <Cloud className="size-4 text-neutral-400" aria-hidden="true" />
+                  </div>
+                  <h3 className="mt-3 text-lg font-semibold text-primary-950">
+                    Deploy in your AWS VPC
                   </h3>
-                  <p className="mt-3 text-sm leading-6 text-neutral-600">
-                    {body as string}
+                  <p className="mt-2 text-sm leading-6 text-neutral-600">
+                    Launch the private data plane in your own AWS account in two CloudFormation steps.
                   </p>
-                </article>
-              );
-            })}
+                </div>
+                <div className="mt-6 space-y-2 rounded-xl border border-neutral-200 bg-neutral-50 p-3.5 font-mono text-[11px]">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-neutral-500">Stack</span>
+                    <span className="font-medium text-neutral-900">notrix-vpc-prod</span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-neutral-500">Encryption</span>
+                    <span className="font-medium text-neutral-900">Customer KMS-CMK</span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-neutral-500">Network</span>
+                    <span className="font-medium text-neutral-900">Isolated private subnets</span>
+                  </div>
+                </div>
+              </article>
+            </NotrixReveal>
+
+            {/* Step 02 */}
+            <NotrixReveal delay={0.06}>
+              <article className="flex h-full flex-col justify-between rounded-2xl border border-neutral-200 bg-white p-6">
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-secondary-700">
+                      Step 02
+                    </span>
+                    <KeyRound className="size-4 text-neutral-400" aria-hidden="true" />
+                  </div>
+                  <h3 className="mt-3 text-lg font-semibold text-primary-950">
+                    Sync tools with permissions
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-neutral-600">
+                    Source access rules are captured at ingestion and enforced on every retrieval.
+                  </p>
+                </div>
+                <div className="mt-6 space-y-2 rounded-xl border border-neutral-200 bg-neutral-50 p-3.5 text-xs">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="truncate font-mono text-[11px] text-neutral-700">#sales · Slack</span>
+                    <span className="shrink-0 rounded border border-secondary-200 bg-secondary-50 px-1.5 py-0.5 font-mono text-[10px] font-medium text-secondary-800">
+                      Shared
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="truncate font-mono text-[11px] text-neutral-700">Q4 Pricing Memo.pdf</span>
+                    <span className="shrink-0 rounded border border-neutral-200 bg-white px-1.5 py-0.5 font-mono text-[10px] font-medium text-neutral-700">
+                      Team
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="truncate font-mono text-[11px] text-neutral-700">Board Deck 2026</span>
+                    <span className="shrink-0 rounded border border-amber-200 bg-amber-50 px-1.5 py-0.5 font-mono text-[10px] font-medium text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300">
+                      Owner-only
+                    </span>
+                  </div>
+                </div>
+              </article>
+            </NotrixReveal>
+
+            {/* Step 03 */}
+            <NotrixReveal delay={0.1}>
+              <article className="flex h-full flex-col justify-between rounded-2xl border border-neutral-200 bg-white p-6">
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-secondary-700">
+                      Step 03
+                    </span>
+                    <FileCheck2 className="size-4 text-neutral-400" aria-hidden="true" />
+                  </div>
+                  <h3 className="mt-3 text-lg font-semibold text-primary-950">
+                    Ask &amp; verify every citation
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-neutral-600">
+                    Get a direct answer in Slack, the web app, or MCP — linked to the exact source passage.
+                  </p>
+                </div>
+                <div className="mt-6 space-y-2 rounded-xl border border-neutral-200 bg-neutral-50 p-3.5 text-xs">
+                  <p className="font-medium text-neutral-500">“Acme renewal floor price?”</p>
+                  <p className="font-semibold text-primary-950">
+                    $82,000 ACV, priority support included
+                  </p>
+                  <p className="inline-flex rounded border border-secondary-200 bg-secondary-50 px-2 py-0.5 font-mono text-[10.5px] font-medium text-secondary-800">
+                    [1] Signed Agreement · Sec 4
+                  </p>
+                </div>
+              </article>
+            </NotrixReveal>
           </div>
-        </div>
+        </NotrixReveal>
       </section>
 
-      <section className={`px-5 py-20 sm:px-6 sm:py-24 ${notrixWashClass}`}>
-        <div className="mx-auto max-w-6xl">
+      <section className="border-y border-neutral-200 bg-neutral-50/85 px-5 py-16 sm:px-6 sm:py-20">
+        <NotrixReveal className="mx-auto max-w-6xl">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
               <h2 className="text-balance text-3xl font-semibold tracking-[-0.015em] text-primary-950 sm:text-5xl">
@@ -243,42 +351,39 @@ export function NotrixHomeSections() {
             </Link>
           </div>
 
-          <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {integrations.map((integration) => (
-              <article
-                key={integration.name}
-                className={`flex min-w-0 items-center gap-3 overflow-hidden p-4 ${notrixGlassCardClass}`}
-              >
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-neutral-50 ring-1 ring-neutral-200">
+          <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {integrations.map((integration, index) => (
+              <NotrixReveal key={integration.name} delay={index * 0.04} y={8}>
+              <article className="flex h-full min-w-0 items-center gap-2.5 rounded-xl border border-neutral-200/90 bg-white p-3 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-colors duration-150 hover:border-neutral-300 hover:bg-neutral-50/70">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-neutral-50 ring-1 ring-neutral-200/80">
                   {integration.icon}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h3 className="font-semibold text-primary-950">
+                  <h3 className="truncate text-sm font-semibold text-primary-950">
                     {integration.name}
                   </h3>
-                  <p className="mt-1 truncate text-xs text-neutral-500">
+                  <p className="mt-0.5 truncate text-xs text-neutral-500">
                     {integration.purpose}
                   </p>
                 </div>
-                <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-secondary-50 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-secondary-800 ring-1 ring-inset ring-secondary-200">
-                  <Check className="size-3" aria-hidden="true" /> Available
-                </span>
               </article>
+              </NotrixReveal>
             ))}
           </div>
-          <p className="mt-5 text-sm text-neutral-500">
-            Also available: Google Docs, Salesforce, Microsoft Teams,
-            SharePoint, Zendesk, Snowflake, SAP, AWS, Google Cloud, plus custom
-            ingestion through REST, webhooks, and MCP.
-          </p>
-        </div>
+          <div className="mt-5 inline-flex max-w-full items-center gap-2.5 rounded-xl border border-neutral-200 bg-white px-4 py-2.5 text-xs text-neutral-600 shadow-[0_1px_2px_rgba(15,23,42,0.03)] sm:text-sm">
+            <span className="size-1.5 shrink-0 rounded-full bg-secondary-600" aria-hidden="true" />
+            <span>
+              Also supports PDF (up to 100 MB), Word, PowerPoint, Excel &amp; Markdown uploads — plus read-only MCP for Claude Desktop, Cursor, and internal AI agents.
+            </span>
+          </div>
+        </NotrixReveal>
       </section>
 
       <section
         id="aws"
-        className="scroll-mt-24 px-5 py-20 sm:px-6 sm:py-24"
+        className="scroll-mt-24 px-5 py-16 sm:px-6 sm:py-20"
       >
-        <div className="mx-auto max-w-6xl">
+        <NotrixReveal className="mx-auto max-w-6xl">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-secondary-700">
               Runs in your AWS account
@@ -294,9 +399,9 @@ export function NotrixHomeSections() {
           </div>
 
           <div className="mt-12 grid gap-4 lg:grid-cols-[1.35fr_1fr]">
-            <article className={`rounded-3xl p-5 ring-1 ring-secondary-100 sm:p-7 ${notrixWashClass}`}>
+            <article className="rounded-3xl border border-neutral-200 bg-neutral-50 p-5 sm:p-7">
               <div className="flex items-center gap-3">
-                <span className="flex size-10 items-center justify-center rounded-xl bg-white text-secondary-800 ring-1 ring-secondary-200">
+                <span className="flex size-10 items-center justify-center rounded-xl bg-white text-secondary-800 ring-1 ring-neutral-200">
                   <Cloud className="size-5" aria-hidden="true" />
                 </span>
                 <div>
@@ -314,7 +419,7 @@ export function NotrixHomeSections() {
                   return (
                     <div
                       key={title as string}
-                      className={`p-4 ${notrixGlassCardClass}`}
+                      className="rounded-xl border border-neutral-200/90 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-colors hover:border-neutral-300"
                     >
                       <div className="flex items-center gap-2">
                         <ResourceIcon
@@ -335,7 +440,7 @@ export function NotrixHomeSections() {
             </article>
 
             <div className="flex flex-col gap-4">
-              <article className={`rounded-3xl p-5 sm:p-7 ${notrixGlassCardClass}`}>
+              <article className="rounded-3xl border border-neutral-200/90 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-7">
                 <div className="flex items-center gap-3">
                   <span className="flex size-10 items-center justify-center rounded-xl notrix-light bg-[linear-gradient(135deg,#3157e8,#3b82f6)] text-white">
                     <ShieldCheck className="size-5" aria-hidden="true" />
@@ -361,9 +466,9 @@ export function NotrixHomeSections() {
                 </ul>
               </article>
 
-              <article className="flex-1 rounded-3xl notrix-light bg-[linear-gradient(135deg,#172554,#1E3A8A_55%,#3157e8)] p-5 text-white sm:p-7">
+              <article className="flex-1 rounded-3xl notrix-light bg-[linear-gradient(135deg,#172554,#1E3A8A_55%,#2563EB)] p-5 text-white sm:p-7">
                 <h3 className="font-semibold">What Notrix can see</h3>
-                <ul className="mt-4 space-y-3 text-sm leading-6 text-neutral-300">
+                <ul className="mt-4 space-y-3 text-sm leading-6 text-neutral-200">
                   <li>
                     The status of the one stack you installed, through a
                     read-only role you create and can remove at any time.
@@ -388,19 +493,15 @@ export function NotrixHomeSections() {
             Read the security details{' '}
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
-        </div>
+        </NotrixReveal>
       </section>
 
-
-
-
-
-      <section className={`px-5 py-20 sm:px-6 sm:py-24 ${notrixWashClass}`}>
-        <div className="mx-auto max-w-3xl">
+      <section className="border-y border-neutral-200 bg-neutral-50/85 px-5 py-16 sm:px-6 sm:py-20">
+        <NotrixReveal className="mx-auto max-w-3xl">
           <h2 className="text-balance text-center text-3xl font-semibold tracking-[-0.015em] text-primary-950 sm:text-5xl">
             A few things you might be wondering.
           </h2>
-          <NotrixGlassFrame className="mt-10" innerClassName="bg-white/70 px-5 sm:px-8">
+          <div className="mt-10 rounded-2xl border border-neutral-200/90 bg-white px-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:px-8">
           <Accordion type="single" collapsible>
             {faqs.map(([question, answer], index) => (
               <AccordionItem
@@ -417,24 +518,8 @@ export function NotrixHomeSections() {
               </AccordionItem>
             ))}
           </Accordion>
-          </NotrixGlassFrame>
-        </div>
-      </section>
-
-      <section className="relative overflow-hidden px-5 py-20 text-center sm:px-6 sm:py-28">
-        <NotrixRibbon className="pointer-events-none absolute inset-0 size-full" />
-        <NotrixGlassFrame className="relative mx-auto max-w-3xl" innerClassName="px-6 py-12 sm:px-12 sm:py-16">
-          <h2 className="text-balance text-3xl font-semibold tracking-[-0.015em] text-primary-950 sm:text-5xl">
-            Bring a question your team asks every week.
-          </h2>
-          <p className="mx-auto mt-5 max-w-xl text-base leading-7 text-neutral-600 sm:text-lg">
-            See how Notrix brings the answer, its evidence, and your access
-            rules together.
-          </p>
-          <NotrixDemoTrigger className="mt-8 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary-950 px-6 text-sm font-semibold text-white shadow-lg shadow-neutral-300/40 transition-colors hover:bg-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-500 focus-visible:ring-offset-2">
-            Book a demo <ArrowRight className="size-4" aria-hidden="true" />
-          </NotrixDemoTrigger>
-        </NotrixGlassFrame>
+          </div>
+        </NotrixReveal>
       </section>
     </>
   );

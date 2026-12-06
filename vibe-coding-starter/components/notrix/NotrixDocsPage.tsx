@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
+  AlignLeft,
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
@@ -12,12 +13,18 @@ import {
   Check,
   ChevronDown,
   ChevronRight,
-  Clock,
+  Cloud,
   Copy,
+  CreditCard,
   FileText,
+  GitBranch,
   Hash,
+  HelpCircle,
   Info,
+  KeyRound,
+  Layers,
   Lightbulb,
+  Lock,
   Menu,
   MessageSquare,
   Plug,
@@ -25,6 +32,8 @@ import {
   Search,
   Settings2,
   ShieldCheck,
+  Terminal,
+  Trash2,
   TriangleAlert,
   X,
 } from 'lucide-react';
@@ -36,7 +45,6 @@ import {
   notrixDocHref,
   notrixDocPages,
   notrixDocSectionId,
-  type NotrixDocGroup,
   type NotrixDocPage,
   type NotrixDocSection,
 } from '@/data/notrix/docs';
@@ -46,13 +54,29 @@ import { notrixCalendlyUrl } from '@/data/notrix/landing';
 const focusRing =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-500';
 
-const groupIcons: Record<NotrixDocGroup['icon'], typeof Rocket> = {
-  start: Rocket,
-  concepts: BookOpen,
-  using: MessageSquare,
+const pageIcons: Record<string, typeof BookOpen> = {
+  introduction: BookOpen,
+  setup: Rocket,
+  prerequisites: FileText,
+  install: Cloud,
+  'asking-questions': MessageSquare,
+  slack: MessageSquare,
+  knowledge: Layers,
+  memory: GitBranch,
+  'correcting-knowledge': Check,
+  reports: FileText,
+  'ai-tools': Terminal,
+  'connect-slack': Plug,
   connectors: Plug,
-  security: ShieldCheck,
-  admin: Settings2,
+  'how-notrix-answers': Search,
+  'bring-your-own-cloud': Cloud,
+  'trust-and-security': ShieldCheck,
+  permissions: KeyRound,
+  'deleting-data': Trash2,
+  support: Settings2,
+  billing: CreditCard,
+  leaving: Lock,
+  faq: HelpCircle,
 };
 
 const sectionText = (section: NotrixDocSection) =>
@@ -68,6 +92,18 @@ const sectionText = (section: NotrixDocSection) =>
     section.note ?? '',
   ].join(' ');
 
+function findDocMatches(term: string) {
+  const clean = term.trim().toLowerCase();
+  if (!clean) return [];
+  return notrixDocPages.flatMap((page) =>
+    page.sections
+      .filter((section) =>
+        `${page.title} ${sectionText(section)}`.toLowerCase().includes(clean),
+      )
+      .map((section) => ({ page, section })),
+  );
+}
+
 function DocsSearch({
   onNavigate,
   shortcut,
@@ -77,6 +113,7 @@ function DocsSearch({
 }) {
   const [query, setQuery] = useState('');
   const input = useRef<HTMLInputElement>(null);
+
   useEffect(() => {
     if (!shortcut) return;
     const onKey = (event: KeyboardEvent) => {
@@ -88,22 +125,15 @@ function DocsSearch({
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [shortcut]);
-  const term = query.trim().toLowerCase();
-  // ponytail: substring match over ~30 sections; swap for a real index if the docs grow large.
-  const results = term
-    ? notrixDocPages.flatMap((page) =>
-        page.sections
-          .filter((section) => `${page.title} ${sectionText(section)}`.toLowerCase().includes(term))
-          .map((section) => ({ page, section })),
-      )
-    : [];
+
+  const results = findDocMatches(query);
 
   return (
     <div className="relative w-full">
       <label className="relative block">
-        <span className="sr-only">Search the docs</span>
+        <span className="sr-only">Search documentation</span>
         <Search
-          className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-neutral-500"
+          className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-neutral-500"
           aria-hidden="true"
         />
         <input
@@ -112,19 +142,21 @@ function DocsSearch({
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           onKeyDown={(event) => event.key === 'Escape' && setQuery('')}
-          placeholder="Search documentation"
-          className={`h-9 w-full rounded-lg border border-neutral-200 bg-neutral-50 pl-9 pr-16 text-sm text-neutral-950 placeholder:text-neutral-500 hover:border-neutral-300 ${focusRing}`}
+          placeholder="Search..."
+          className={`h-9 w-full rounded-lg border border-neutral-200 bg-neutral-50 pl-9 pr-14 text-[13px] text-neutral-950 placeholder:text-neutral-500 hover:border-neutral-300 ${focusRing}`}
         />
         {shortcut && (
-          <kbd className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded border border-neutral-200 bg-white px-1.5 py-0.5 font-sans text-[11px] font-medium text-neutral-500">
+          <kbd className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded border border-neutral-200 bg-white px-1.5 py-0.5 font-sans text-[10px] font-medium text-neutral-500">
             Ctrl K
           </kbd>
         )}
       </label>
-      {term && (
-        <div className="absolute inset-x-0 top-11 z-50 max-h-96 overflow-y-auto rounded-xl border border-neutral-200 bg-white p-1.5 shadow-2xl shadow-neutral-950/10">
+      {query.trim() && (
+        <div className="absolute inset-x-0 top-11 z-50 max-h-96 overflow-y-auto rounded-xl border border-neutral-200 bg-white p-1.5 shadow-2xl shadow-black/20">
           {results.length === 0 ? (
-            <p className="px-3 py-2 text-sm text-neutral-500">No results for “{query}”.</p>
+            <p className="px-3 py-2 text-sm text-neutral-500">
+              No results for “{query}”.
+            </p>
           ) : (
             results.slice(0, 8).map(({ page, section }) => (
               <Link
@@ -138,7 +170,9 @@ function DocsSearch({
               >
                 <FileText className="mt-0.5 size-4 shrink-0 text-neutral-400" aria-hidden="true" />
                 <span>
-                  <span className="block text-sm font-medium text-neutral-950">{section.title}</span>
+                  <span className="block text-sm font-medium text-neutral-950">
+                    {section.title}
+                  </span>
                   <span className="block text-xs text-neutral-500">{page.title}</span>
                 </span>
               </Link>
@@ -150,48 +184,49 @@ function DocsSearch({
   );
 }
 
-// Groups fold open and closed with the browser's own <details>; all start open.
-function DocsNav({ current, onNavigate }: { current: NotrixDocPage; onNavigate?: () => void }) {
+// Flat Mintlify-style left sidebar with per-page icons and subtle pill active states.
+function DocsNav({
+  current,
+  onNavigate,
+}: {
+  current: NotrixDocPage;
+  onNavigate?: () => void;
+}) {
   return (
-    <div className="space-y-5">
-      {notrixDocGroups.map((group) => {
-        const Icon = groupIcons[group.icon];
-        return (
-          <details key={group.title} open className="group">
-            <summary
-              className={`flex cursor-pointer list-none items-center gap-2 rounded-md px-2 py-1.5 text-[13px] font-semibold text-neutral-950 [&::-webkit-details-marker]:hidden ${focusRing}`}
-            >
-              <Icon className="size-4 text-neutral-500" aria-hidden="true" />
-              {group.title}
-              <ChevronDown
-                className="ml-auto size-3.5 text-neutral-400 transition-transform group-open:rotate-180"
-                aria-hidden="true"
-              />
-            </summary>
-            <ul className="ml-[15px] mt-1 border-l border-neutral-200">
-              {group.pages.map((page) => {
-                const active = page.slug === current.slug;
-                return (
-                  <li key={page.slug}>
-                    <Link
-                      href={notrixDocHref(page)}
-                      onClick={onNavigate}
-                      aria-current={active ? 'page' : undefined}
-                      className={`-ml-px block border-l py-1.5 pl-4 pr-2 text-sm leading-5 ${focusRing} ${
-                        active
-                          ? 'border-neutral-950 font-semibold text-neutral-950'
-                          : 'border-transparent text-neutral-600 hover:border-neutral-400 hover:text-neutral-950'
-                      }`}
-                    >
-                      {page.title}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </details>
-        );
-      })}
+    <div className="divide-y divide-neutral-200">
+      {notrixDocGroups.map((group, groupIndex) => (
+        <div key={group.title} className={groupIndex === 0 ? 'pb-5' : 'py-5'}>
+          <p className="px-2.5 pb-2 text-xs font-semibold text-neutral-950">
+            {group.title}
+          </p>
+          <ul className="space-y-0.5">
+            {group.pages.map((page) => {
+              const active = page.slug === current.slug;
+              const Icon = pageIcons[page.slug] ?? FileText;
+              return (
+                <li key={page.slug}>
+                  <Link
+                    href={notrixDocHref(page)}
+                    onClick={onNavigate}
+                    aria-current={active ? 'page' : undefined}
+                    className={`flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] leading-5 transition-colors ${focusRing} ${
+                      active
+                        ? 'bg-neutral-100 font-medium text-neutral-950'
+                        : 'text-neutral-500 hover:bg-neutral-50 hover:text-neutral-950'
+                    }`}
+                  >
+                    <Icon
+                      className={`size-3.5 shrink-0 ${active ? 'text-neutral-950' : 'text-neutral-400'}`}
+                      aria-hidden="true"
+                    />
+                    <span className="truncate">{page.title}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
     </div>
   );
 }
@@ -199,7 +234,6 @@ function DocsNav({ current, onNavigate }: { current: NotrixDocPage; onNavigate?:
 function DocsTabs({ tabs }: { tabs: NonNullable<NotrixDocSection['tabs']> }) {
   const [open, setOpen] = useState(0);
   const tab = tabs[open];
-  // Arrow keys move between tabs (WAI-ARIA tabs pattern).
   const move = (event: React.KeyboardEvent, index: number) => {
     const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
     if (!step) return;
@@ -240,7 +274,11 @@ function DocsTabs({ tabs }: { tabs: NonNullable<NotrixDocSection['tabs']> }) {
             </li>
           ))}
         </ul>
-        {tab.see && <p className="mt-4 border-t border-neutral-200 pt-4 text-[15px] text-neutral-600">{tab.see}</p>}
+        {tab.see && (
+          <p className="mt-4 border-t border-neutral-200 pt-4 text-[15px] text-neutral-600">
+            {tab.see}
+          </p>
+        )}
       </div>
     </div>
   );
@@ -264,7 +302,15 @@ const calloutStyles = {
   },
 };
 
-function Callout({ tone, title, text }: { tone: keyof typeof calloutStyles; title: string; text: string }) {
+function Callout({
+  tone,
+  title,
+  text,
+}: {
+  tone: keyof typeof calloutStyles;
+  title: string;
+  text: string;
+}) {
   const style = calloutStyles[tone];
   return (
     <div className={`flex gap-3 rounded-xl border px-4 py-3.5 ${style.box}`}>
@@ -277,26 +323,243 @@ function Callout({ tone, title, text }: { tone: keyof typeof calloutStyles; titl
   );
 }
 
-function CopyPage({ page }: { page: NotrixDocPage }) {
+// Split "Copy page ▾" button matching Mintlify / Supermemory header action.
+function CopyPageMenu({ page }: { page: NotrixDocPage }) {
   const [copied, setCopied] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onPointerDown = (event: MouseEvent) => {
+      if (!containerRef.current?.contains(event.target as Node)) {
+        setMenuOpen(false);
+      }
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('mousedown', onPointerDown);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('mousedown', onPointerDown);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [menuOpen]);
+
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(notrixDocMarkdown(page));
       setCopied(true);
+      setMenuOpen(false);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Clipboard blocked (insecure origin or denied): the Markdown link next to this still works.
+      setMenuOpen(false);
     }
   };
+
   return (
-    <button
-      type="button"
-      onClick={copy}
-      className={`inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 text-[13px] font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-950 ${focusRing}`}
-    >
-      {copied ? <Check className="size-3.5" aria-hidden="true" /> : <Copy className="size-3.5" aria-hidden="true" />}
-      {copied ? 'Copied' : 'Copy page'}
-    </button>
+    <div ref={containerRef} className="relative inline-flex shrink-0">
+      <button
+        type="button"
+        onClick={copy}
+        className={`inline-flex h-8 items-center gap-1.5 rounded-l-lg border border-neutral-200 bg-neutral-50 px-3 text-[13px] font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-950 ${focusRing}`}
+      >
+        {copied ? (
+          <Check className="size-3.5 text-emerald-500" aria-hidden="true" />
+        ) : (
+          <Copy className="size-3.5" aria-hidden="true" />
+        )}
+        <span>{copied ? 'Copied' : 'Copy page'}</span>
+      </button>
+      <button
+        type="button"
+        aria-label="More page export options"
+        aria-expanded={menuOpen}
+        onClick={() => setMenuOpen((v) => !v)}
+        className={`-ml-px inline-flex h-8 items-center justify-center rounded-r-lg border border-neutral-200 bg-neutral-50 px-2 text-neutral-600 hover:bg-neutral-100 hover:text-neutral-950 ${focusRing}`}
+      >
+        <ChevronDown className="size-3.5" aria-hidden="true" />
+      </button>
+      {menuOpen && (
+        <div className="absolute right-0 top-10 z-40 w-52 rounded-xl border border-neutral-200 bg-white p-1.5 shadow-xl shadow-black/20">
+          <button
+            type="button"
+            onClick={copy}
+            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-950"
+          >
+            <Copy className="size-3.5 text-neutral-400" aria-hidden="true" />
+            Copy page as Markdown
+          </button>
+          <a
+            href={`/${page.slug}.md`}
+            onClick={() => setMenuOpen(false)}
+            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-950"
+          >
+            <FileText className="size-3.5 text-neutral-400" aria-hidden="true" />
+            View as Markdown
+          </a>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// 2x2 visual building-block cards matching the Supermemory intro grid.
+function DocsBuildingBlocks() {
+  const resolveHref = (slug: string) => {
+    const target = notrixDocPages.find((p) => p.slug === slug);
+    return target ? notrixDocHref(target) : '/';
+  };
+
+  return (
+    <div className="mt-8">
+      <p className="text-[15px] text-neutral-600">
+        These are the core building blocks Notrix ships with:
+      </p>
+      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        {/* 1. Memory & reconciliation */}
+        <Link
+          href={resolveHref('memory')}
+          className={`group overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50 transition-colors hover:border-neutral-300 ${focusRing}`}
+        >
+          <div className="notrix-light relative flex h-44 items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_30%_30%,#1d4ed8_0%,#0f172a_55%,#090d16_100%)] p-4">
+            <div
+              className="pointer-events-none absolute -right-6 -top-6 size-32 rounded-full bg-cyan-400/20 blur-2xl"
+              aria-hidden="true"
+            />
+            <div className="relative flex w-full max-w-[230px] flex-col items-center gap-2">
+              <span className="rounded-lg border border-white/10 bg-[#141923]/90 px-3 py-1 text-[11px] text-slate-400 line-through">
+                #sales · $84k draft
+              </span>
+              <div className="flex w-full items-center justify-between gap-2 rounded-lg border border-blue-400/30 bg-[#0d1322]/95 px-3 py-2 shadow-lg">
+                <span className="flex items-center gap-1.5 text-xs font-medium text-white">
+                  <Check className="size-3.5 text-blue-400" aria-hidden="true" />
+                  $82,000 ACV
+                </span>
+                <span className="rounded bg-blue-500/25 px-1.5 py-0.5 font-mono text-[10px] font-medium text-blue-200">
+                  Updates
+                </span>
+              </div>
+              <span className="rounded-lg border border-white/10 bg-[#141923]/90 px-3 py-1 font-mono text-[10.5px] text-slate-300">
+                + Cited to Agreement
+              </span>
+            </div>
+          </div>
+          <div className="flex items-center justify-between border-t border-neutral-200 bg-white px-4 py-3 text-sm font-semibold text-neutral-950">
+            <span>Memory &amp; reconciliation</span>
+            <ArrowRight
+              className="size-4 text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:text-neutral-950"
+              aria-hidden="true"
+            />
+          </div>
+        </Link>
+
+        {/* 2. Cited retrieval */}
+        <Link
+          href={resolveHref('how-notrix-answers')}
+          className={`group overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50 transition-colors hover:border-neutral-300 ${focusRing}`}
+        >
+          <div className="notrix-light relative flex h-44 items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_70%_25%,#0284c7_0%,#0f172a_55%,#090d16_100%)] p-4">
+            <div
+              className="pointer-events-none absolute -bottom-8 -left-6 size-32 rounded-full bg-blue-500/20 blur-2xl"
+              aria-hidden="true"
+            />
+            <div className="relative w-full max-w-[236px] space-y-2">
+              <div className="flex items-center gap-2 rounded-lg border border-white/15 bg-[#0d1322]/95 px-3 py-1.5 text-[11px] text-slate-200 shadow-md">
+                <Search className="size-3 text-blue-300" aria-hidden="true" />
+                <span className="truncate">Northstar renewal terms</span>
+              </div>
+              <div className="flex items-center justify-between gap-2 rounded-lg border border-white/10 bg-[#141923]/95 px-3 py-2">
+                <div className="min-w-0">
+                  <p className="truncate text-xs font-medium text-white">
+                    Section 8 · Agreement
+                  </p>
+                  <p className="truncate text-[10.5px] text-slate-400">
+                    Google Drive · Verified
+                  </p>
+                </div>
+                <span className="shrink-0 rounded bg-blue-600 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-white">
+                  0.94
+                </span>
+              </div>
+            </div>
+          </div>
+          <div className="flex items-center justify-between border-t border-neutral-200 bg-white px-4 py-3 text-sm font-semibold text-neutral-950">
+            <span>Cited retrieval</span>
+            <ArrowRight
+              className="size-4 text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:text-neutral-950"
+              aria-hidden="true"
+            />
+          </div>
+        </Link>
+
+        {/* 3. Connectors & MCP */}
+        <Link
+          href={resolveHref('connectors')}
+          className={`group overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50 transition-colors hover:border-neutral-300 ${focusRing}`}
+        >
+          <div className="notrix-light relative flex h-44 items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_30%_75%,#1e40af_0%,#0f172a_55%,#090d16_100%)] p-4">
+            <div className="relative grid w-full max-w-[236px] grid-cols-2 gap-2">
+              {[
+                ['Slack', 'Channels'],
+                ['Drive', 'Docs & PDFs'],
+                ['Notion', 'Wikis'],
+                ['MCP', 'Claude / Cursor'],
+              ].map(([name, sub]) => (
+                <div
+                  key={name}
+                  className="rounded-lg border border-white/10 bg-[#121826]/95 px-2.5 py-2 shadow-sm"
+                >
+                  <p className="text-[11px] font-semibold text-white">{name}</p>
+                  <p className="truncate font-mono text-[9.5px] text-blue-200/75">{sub}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="flex items-center justify-between border-t border-neutral-200 bg-white px-4 py-3 text-sm font-semibold text-neutral-950">
+            <span>Connectors &amp; MCP</span>
+            <ArrowRight
+              className="size-4 text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:text-neutral-950"
+              aria-hidden="true"
+            />
+          </div>
+        </Link>
+
+        {/* 4. Private AWS VPC */}
+        <Link
+          href={resolveHref('trust-and-security')}
+          className={`group overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50 transition-colors hover:border-neutral-300 ${focusRing}`}
+        >
+          <div className="notrix-light relative flex h-44 items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_75%_70%,#0f766e_0%,#0f172a_55%,#090d16_100%)] p-4">
+            <div className="relative w-full max-w-[236px] space-y-2 rounded-xl border border-white/15 bg-[#0d1322]/95 p-3 shadow-lg">
+              <div className="flex items-center justify-between font-mono text-[10px] text-emerald-300">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="size-1.5 rounded-full bg-emerald-400" />
+                  us-east-1 VPC
+                </span>
+                <span>KMS-CMK</span>
+              </div>
+              <div className="flex items-center justify-between rounded bg-white/[0.06] px-2 py-1 text-[11px] text-slate-200">
+                <span>#sales scope</span>
+                <span className="font-mono text-[10px] text-blue-300">Shared</span>
+              </div>
+              <div className="flex items-center justify-between rounded bg-white/[0.06] px-2 py-1 text-[11px] text-slate-200">
+                <span>Board Deck</span>
+                <span className="font-mono text-[10px] text-amber-300">Owner-only</span>
+              </div>
+            </div>
+          </div>
+          <div className="flex items-center justify-between border-t border-neutral-200 bg-white px-4 py-3 text-sm font-semibold text-neutral-950">
+            <span>AWS VPC &amp; permissions</span>
+            <ArrowRight
+              className="size-4 text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:text-neutral-950"
+              aria-hidden="true"
+            />
+          </div>
+        </Link>
+      </div>
+    </div>
   );
 }
 
@@ -335,9 +598,13 @@ function SectionBody({ section }: { section: NotrixDocSection }) {
       {section.points && (
         <ul className="grid gap-3 sm:grid-cols-2">
           {section.points.map((point) => (
-            <li key={point.title} className="rounded-xl border border-neutral-200 bg-white p-5">
-              <p className="font-semibold leading-6 text-neutral-950">{point.title.replace(/\.$/, '')}</p>
-              <p className="mt-1.5 text-[15px] leading-6 text-neutral-600">{point.text}</p>
+            <li key={point.title} className="rounded-xl border border-neutral-200 bg-neutral-50/70 p-5 transition-colors hover:border-neutral-300">
+              <p className="font-semibold leading-6 text-neutral-950">
+                {point.title.replace(/\.$/, '')}
+              </p>
+              <p className="mt-1.5 text-[15px] leading-6 text-neutral-600">
+                {point.text}
+              </p>
             </li>
           ))}
         </ul>
@@ -370,7 +637,7 @@ function useActiveSection(ids: string[]) {
         const visible = entries.filter((entry) => entry.isIntersecting);
         if (visible.length) setActive(visible[0].target.id);
       },
-      { rootMargin: '-96px 0px -65% 0px' },
+      { rootMargin: '-120px 0px -65% 0px' },
     );
     ids.forEach((id) => {
       const element = document.getElementById(id);
@@ -387,52 +654,36 @@ export function NotrixDocsPage({ slug }: { slug: string }) {
   const group = notrixDocGroups.find((candidate) => candidate.pages.includes(page));
   const previous = notrixDocPages[index - 1];
   const next = notrixDocPages[index + 1];
-  const sectionIds = useMemo(() => page.sections.map((section) => notrixDocSectionId(section.title)), [page]);
-  const minutes = useMemo(
-    () =>
-      Math.max(
-        1,
-        Math.round(`${page.intro} ${page.sections.map(sectionText).join(' ')}`.split(/\s+/).length / 220),
-      ),
+  const sectionIds = useMemo(
+    () => page.sections.map((section) => notrixDocSectionId(section.title)),
     [page],
   );
   const activeSection = useActiveSection(sectionIds);
 
   return (
     <div className="min-w-0 xl:grid xl:grid-cols-[minmax(0,1fr)_15rem]">
-      <main className="min-w-0 px-5 py-10 sm:px-8 lg:px-12 lg:py-12">
-        <article key={page.slug} className="docs-enter mx-auto max-w-3xl">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[13px] font-medium text-neutral-500">
-            <span>Docs</span>
-            <ChevronRight className="size-3.5" aria-hidden="true" />
-            <span className="text-secondary-600">{group?.title}</span>
-          </nav>
-          <h1 className="mt-3 text-balance font-display text-[2.5rem] font-bold leading-[1.15] tracking-[-0.02em]">
-            {page.title}
-          </h1>
-          <p className="mt-4 text-lg leading-8 text-neutral-600">{page.intro}</p>
-          <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 border-b border-neutral-200 pb-6">
-            <span className="inline-flex items-center gap-1.5 text-[13px] text-neutral-500">
-              <Clock className="size-3.5" aria-hidden="true" />
-              {minutes} min read
-            </span>
-            <div className="ml-auto flex gap-2">
-              <CopyPage page={page} />
-              <a
-                href={`/${page.slug}.md`}
-                className={`inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 text-[13px] font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-950 ${focusRing}`}
-              >
-                <FileText className="size-3.5" aria-hidden="true" />
-                View as Markdown
-              </a>
-            </div>
+      <main className="min-w-0 px-5 pb-12 pt-10 sm:px-8 lg:px-14 lg:pt-12">
+        <article key={page.slug} className="docs-enter mx-auto max-w-[46rem]">
+          <p className="text-xs font-medium text-neutral-500">{group?.title}</p>
+
+          <div className="mt-2 flex flex-wrap items-start justify-between gap-4">
+            <h1 className="text-balance font-display text-3xl font-semibold leading-[1.15] tracking-[-0.025em] text-neutral-950 sm:text-[2.2rem]">
+              {page.title}
+            </h1>
+            <CopyPageMenu page={page} />
           </div>
+
+          <p className="mt-4 text-base leading-7 text-neutral-600 sm:text-[17px]">
+            {page.intro}
+          </p>
+
+          {page.slug === 'introduction' && <DocsBuildingBlocks />}
 
           {page.sections.map((section) => {
             const id = notrixDocSectionId(section.title);
             return (
-              <section key={section.title} id={id} className="mt-12 scroll-mt-24">
-                <h2 className="group/h font-display text-2xl font-bold tracking-[-0.01em]">
+              <section key={section.title} id={id} className="mt-12 scroll-mt-32">
+                <h2 className="group/h font-display text-2xl font-bold tracking-[-0.01em] text-neutral-950">
                   <a href={`#${id}`} className={`inline-flex items-center gap-2 rounded ${focusRing}`}>
                     {section.title}
                     <Hash
@@ -450,12 +701,12 @@ export function NotrixDocsPage({ slug }: { slug: string }) {
             {previous ? (
               <Link
                 href={notrixDocHref(previous)}
-                className={`group rounded-xl border border-neutral-200 p-4 hover:border-neutral-400 ${focusRing}`}
+                className={`group rounded-xl border border-neutral-200 p-4 hover:border-neutral-300 ${focusRing}`}
               >
                 <span className="flex items-center gap-1 text-[13px] text-neutral-500">
                   <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5" aria-hidden="true" /> Previous
                 </span>
-                <span className="mt-1 block font-semibold">{previous.title}</span>
+                <span className="mt-1 block font-semibold text-neutral-950">{previous.title}</span>
               </Link>
             ) : (
               <span />
@@ -463,12 +714,12 @@ export function NotrixDocsPage({ slug }: { slug: string }) {
             {next && (
               <Link
                 href={notrixDocHref(next)}
-                className={`group rounded-xl border border-neutral-200 p-4 text-right hover:border-neutral-400 ${focusRing}`}
+                className={`group rounded-xl border border-neutral-200 p-4 text-right hover:border-neutral-300 ${focusRing}`}
               >
                 <span className="flex items-center justify-end gap-1 text-[13px] text-neutral-500">
                   Next <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                 </span>
-                <span className="mt-1 block font-semibold">{next.title}</span>
+                <span className="mt-1 block font-semibold text-neutral-950">{next.title}</span>
               </Link>
             )}
           </nav>
@@ -477,7 +728,10 @@ export function NotrixDocsPage({ slug }: { slug: string }) {
             <span>© {new Date().getFullYear()} Notrix</span>
             <span>
               Need help?{' '}
-              <a href="mailto:yajat@notrix.si" className={`font-medium text-neutral-950 underline-offset-4 hover:underline ${focusRing}`}>
+              <a
+                href="mailto:yajat@notrix.si"
+                className={`font-medium text-neutral-950 underline-offset-4 hover:underline ${focusRing}`}
+              >
                 Contact support
               </a>{' '}
               or{' '}
@@ -496,12 +750,12 @@ export function NotrixDocsPage({ slug }: { slug: string }) {
       </main>
 
       <aside className="hidden xl:block">
-        <nav aria-label="On this page" className="sticky top-16 py-12 pr-6">
-          <p className="flex items-center gap-2 text-[13px] font-semibold text-neutral-950">
-            <BookOpen className="size-3.5 text-neutral-500" aria-hidden="true" />
+        <nav aria-label="On this page" className="sticky top-[6.75rem] py-12 pr-6">
+          <p className="flex items-center gap-2 text-xs font-medium text-neutral-500">
+            <AlignLeft className="size-3.5" aria-hidden="true" />
             On this page
           </p>
-          <ul className="mt-3 border-l border-neutral-200">
+          <ul className="mt-3 space-y-2">
             {page.sections.map((section) => {
               const id = notrixDocSectionId(section.title);
               const active = id === activeSection;
@@ -509,10 +763,10 @@ export function NotrixDocsPage({ slug }: { slug: string }) {
                 <li key={id}>
                   <a
                     href={`#${id}`}
-                    className={`-ml-px block border-l py-1.5 pl-4 text-[13px] leading-5 ${focusRing} ${
+                    className={`block text-[13px] leading-5 transition-colors ${focusRing} ${
                       active
-                        ? 'border-neutral-950 font-medium text-neutral-950'
-                        : 'border-transparent text-neutral-500 hover:text-neutral-950'
+                        ? 'font-semibold text-neutral-950'
+                        : 'text-neutral-500 hover:text-neutral-950'
                     }`}
                   >
                     {section.title}
@@ -527,17 +781,15 @@ export function NotrixDocsPage({ slug }: { slug: string }) {
   );
 }
 
-// The header, sidebar and mobile menu live in app/docs/layout.tsx, so they stay mounted between pages:
-// the sidebar keeps its scroll position and only the article changes.
 export function NotrixDocsShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  // docs.notrix.si/<slug> in production, /docs/<slug> without the docs host.
   const slug = pathname.split('/').filter((part) => part && part !== 'docs').pop();
   const page = notrixDocPages.find((candidate) => candidate.slug === slug) ?? notrixDocPages[0];
+  const group = notrixDocGroups.find((candidate) => candidate.pages.includes(page));
   const [menuOpen, setMenuOpen] = useState(false);
   useDrawer(menuOpen, setMenuOpen);
   const sidebar = useRef<HTMLElement>(null);
-  // Bring the current page into view only if it is outside the visible part of the sidebar.
+
   useEffect(() => {
     const nav = sidebar.current;
     const link = nav?.querySelector<HTMLElement>('[aria-current="page"]');
@@ -547,70 +799,114 @@ export function NotrixDocsShell({ children }: { children: React.ReactNode }) {
     }
   }, [page.slug]);
 
+  const activeCategory: 'overview' | 'connectors' | 'security' =
+    group?.title === 'Connectors' || page.slug === 'ai-tools'
+      ? 'connectors'
+      : group?.title === 'Security and data' || group?.title === 'Administration'
+        ? 'security'
+        : 'overview';
+
+  const topTabs = [
+    { id: 'overview', label: 'Overview', Icon: BookOpen, slug: 'introduction' },
+    { id: 'connectors', label: 'Connectors & MCP', Icon: Plug, slug: 'connectors' },
+    { id: 'security', label: 'Security & AWS', Icon: ShieldCheck, slug: 'trust-and-security' },
+  ] as const;
+
   return (
-    <div className="notrix-site min-h-screen w-full bg-white text-neutral-950">
-      <header className="sticky top-0 z-40 flex h-16 w-full items-center gap-3 border-b border-neutral-200 bg-white/90 px-4 backdrop-blur-md lg:px-0">
-        <button
-          type="button"
-          onClick={() => setMenuOpen(true)}
-          aria-label="Open docs menu"
-          aria-expanded={menuOpen}
-          aria-controls="notrix-docs-drawer"
-          className={`flex size-9 items-center justify-center rounded-lg text-neutral-700 hover:bg-neutral-100 lg:hidden ${focusRing}`}
+    <div className="notrix-site min-h-screen w-full overflow-x-clip bg-white text-neutral-950">
+      <header className="sticky top-0 z-40 w-full border-b border-neutral-200 bg-white/95 backdrop-blur-md">
+        {/* Top utility row */}
+        <div className="flex h-14 items-center justify-between gap-3 px-4 lg:px-6">
+          <div className="flex shrink-0 items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setMenuOpen(true)}
+              aria-label="Open docs menu"
+              aria-expanded={menuOpen}
+              aria-controls="notrix-docs-drawer"
+              className={`flex size-9 items-center justify-center rounded-lg text-neutral-700 hover:bg-neutral-100 lg:hidden ${focusRing}`}
+            >
+              <Menu className="size-5" aria-hidden="true" />
+            </button>
+            <Link
+              href="https://www.notrix.si"
+              aria-label="Notrix home"
+              className={`flex items-center gap-2 rounded-lg ${focusRing}`}
+            >
+              <span className="relative size-8 overflow-hidden rounded-lg bg-white" aria-hidden="true">
+                <Image
+                  src="/static/images/notrix-logo.png"
+                  alt=""
+                  width={64}
+                  height={64}
+                  priority
+                  className="absolute -top-1.5 left-1/2 size-14 max-w-none -translate-x-1/2 object-contain dark:invert"
+                />
+              </span>
+              <span className="text-[15px] font-semibold tracking-[-0.01em]">Notrix</span>
+            </Link>
+          </div>
+
+          <div className="hidden w-full max-w-md md:block">
+            <DocsSearch shortcut />
+          </div>
+
+          <div className="flex shrink-0 items-center gap-2">
+            <a
+              href="/llms.txt"
+              className={`hidden h-8 items-center rounded-lg px-2.5 text-[13px] font-medium text-neutral-600 hover:bg-neutral-100 hover:text-neutral-950 xl:inline-flex ${focusRing}`}
+            >
+              llms.txt
+            </a>
+            <a
+              href="mailto:yajat@notrix.si"
+              className={`hidden h-8 items-center rounded-lg px-2.5 text-[13px] font-medium text-neutral-600 hover:bg-neutral-100 hover:text-neutral-950 sm:inline-flex ${focusRing}`}
+            >
+              Support
+            </a>
+            <a
+              href="https://app.notrix.si"
+              className={`hidden h-8 items-center gap-1 rounded-lg bg-neutral-950 px-3 text-[13px] font-semibold text-white hover:opacity-90 sm:inline-flex ${focusRing}`}
+            >
+              <span>Dashboard</span>
+              <ChevronRight className="size-3.5" aria-hidden="true" />
+            </a>
+            <NotrixThemePicker />
+          </div>
+        </div>
+
+        {/* Second category row */}
+        <nav
+          aria-label="Documentation sections"
+          className="flex h-11 items-center gap-6 overflow-x-auto px-4 lg:px-6"
         >
-          <Menu className="size-5" aria-hidden="true" />
-        </button>
-        <div className="flex shrink-0 items-center gap-3 lg:w-[17rem] lg:px-5">
-          <Link href="https://www.notrix.si" aria-label="Notrix home" className={`flex items-center gap-2 rounded-lg ${focusRing}`}>
-            <span className="relative size-9 overflow-hidden rounded-lg bg-white" aria-hidden="true">
-              <Image
-                src="/static/images/notrix-logo.png"
-                alt=""
-                width={1254}
-                height={1254}
-                priority
-                className="absolute -top-2 left-1/2 size-16 max-w-none -translate-x-1/2 object-contain dark:invert"
-              />
-            </span>
-            <span className="text-base font-semibold tracking-[-0.01em]">Notrix</span>
-          </Link>
-          <span className="rounded-md border border-neutral-200 bg-neutral-50 px-2 py-0.5 text-xs font-medium text-neutral-600">
-            Docs
-          </span>
-        </div>
-        <div className="hidden w-full max-w-md md:block lg:px-5">
-          <DocsSearch shortcut />
-        </div>
-        <div className="ml-auto flex items-center gap-2 lg:pr-5">
-          <a
-            href="/llms.txt"
-            className={`hidden h-8 items-center gap-1 rounded-lg px-2.5 text-[13px] font-medium text-neutral-600 hover:bg-neutral-100 hover:text-neutral-950 xl:inline-flex ${focusRing}`}
-          >
-            llms.txt
-          </a>
-          <a
-            href="mailto:yajat@notrix.si"
-            className={`hidden h-8 items-center rounded-lg px-2.5 text-[13px] font-medium text-neutral-600 hover:bg-neutral-100 hover:text-neutral-950 sm:inline-flex ${focusRing}`}
-          >
-            Support
-          </a>
-          <NotrixThemePicker />
-          <a
-            href="https://app.notrix.si"
-            className={`hidden h-8 items-center gap-1 rounded-lg bg-neutral-950 px-3 text-[13px] font-semibold text-white hover:opacity-90 sm:inline-flex ${focusRing}`}
-          >
-            Open app
-            <ArrowUpRight className="size-3.5" aria-hidden="true" />
-          </a>
-        </div>
+          {topTabs.map(({ id, label, Icon, slug: targetSlug }) => {
+            const target = notrixDocPages.find((p) => p.slug === targetSlug) ?? notrixDocPages[0];
+            const selected = activeCategory === id;
+            return (
+              <Link
+                key={id}
+                href={notrixDocHref(target)}
+                className={`-mb-px inline-flex h-full shrink-0 items-center gap-2 border-b-2 text-[13px] transition-colors ${focusRing} ${
+                  selected
+                    ? 'border-neutral-950 font-medium text-neutral-950'
+                    : 'border-transparent text-neutral-500 hover:text-neutral-950'
+                }`}
+              >
+                <Icon className="size-3.5" aria-hidden="true" />
+                <span>{label}</span>
+              </Link>
+            );
+          })}
+        </nav>
       </header>
 
-      <div className="lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]">
-        <aside className="hidden border-r border-neutral-200 bg-neutral-50 lg:block">
+      <div className="lg:grid lg:grid-cols-[16.5rem_minmax(0,1fr)]">
+        <aside className="hidden border-r border-neutral-200 bg-white lg:block">
           <nav
             ref={sidebar}
             aria-label="Documentation"
-            className="sticky top-16 h-[calc(100vh-4rem)] overflow-y-auto overscroll-contain px-3 py-6"
+            className="sticky top-[6.35rem] h-[calc(100vh-6.35rem)] overflow-y-auto overscroll-contain px-3 py-6"
           >
             <DocsNav current={page} />
           </nav>
@@ -628,7 +924,7 @@ export function NotrixDocsShell({ children }: { children: React.ReactNode }) {
           />
           <nav
             aria-label="Documentation"
-            className="absolute inset-y-0 left-0 flex w-[85%] max-w-xs flex-col gap-5 overflow-y-auto border-r border-neutral-200 bg-neutral-50 p-4"
+            className="absolute inset-y-0 left-0 flex w-[85%] max-w-xs flex-col gap-5 overflow-y-auto border-r border-neutral-200 bg-white p-4"
           >
             <div className="flex items-center justify-between">
               <span className="font-semibold">Notrix Docs</span>

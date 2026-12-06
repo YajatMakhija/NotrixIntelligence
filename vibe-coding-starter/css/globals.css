@@ -427,6 +427,16 @@ input:-webkit-autofill:focus {
   color: white;
 }
 
+/* Home page hero chat card: a slow, small float. */
+@keyframes notrix-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
 /* Blue-purple band travelling along the home page "How it works" line. */
 @keyframes notrix-line-flow {
   from {
@@ -560,6 +570,28 @@ input:-webkit-autofill:focus {
 @keyframes notrix-glow {
   0%, 100% { box-shadow: 0 0 0 0 rgb(29 78 216 / 0); }
   50% { box-shadow: 0 0 0 6px rgb(29 78 216 / 0.1); }
+}
+/* Hero ribbon drifting light streaks (Animation #1). */
+@keyframes notrix-ribbon-flow {
+  0% { stroke-dashoffset: 118; }
+  100% { stroke-dashoffset: -18; }
+}
+/* Full-page architectural grid pulses. */
+@keyframes notrix-grid-x {
+  0% { transform: translate3d(-160px, 0, 0); opacity: 0; }
+  12% { opacity: 0.9; }
+  88% { opacity: 0.9; }
+  100% { transform: translate3d(calc(100vw + 160px), 0, 0); opacity: 0; }
+}
+@keyframes notrix-grid-y {
+  0% { transform: translate3d(0, -160px, 0); opacity: 0; }
+  12% { opacity: 0.85; }
+  88% { opacity: 0.85; }
+  100% { transform: translate3d(0, calc(100vh + 160px), 0); opacity: 0; }
+}
+@keyframes notrix-node-pulse {
+  0%, 100% { opacity: 0.12; transform: scale(0.85); }
+  50% { opacity: 0.85; transform: scale(1.2); }
 }
 
 /* Docs: the article fades in when you move to another page (the header and sidebar stay put). */

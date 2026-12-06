@@ -1,4 +1,4 @@
-import { ArrowRight, BookCheck, GitMerge, History, Moon, Network } from 'lucide-react';
+import { ArrowRight, BookCheck, CheckCircle2, GitMerge, History, Layers, Network, ShieldCheck } from 'lucide-react';
 import Link from 'next/link';
 
 import { notrixWashClass } from '@/components/notrix/NotrixTheme';
@@ -12,17 +12,46 @@ const rawFacts = [
   ['#ops', 'Maya owns Acme renewals'],
 ] as const;
 
-const dreamSteps = [
-  'Connecting related facts',
-  'Resolving contradictions',
-  'Retiring what is outdated',
-  'Writing memories',
+const pipelineSteps = [
+  {
+    title: 'Entity linking',
+    detail: '5 signals matched across Slack & Drive → Acme Corp',
+    dot: 'bg-blue-400',
+  },
+  {
+    title: 'Conflict resolution',
+    detail: 'Signed agreement ($82k) supersedes #sales ($84k) & proposal ($74k)',
+    dot: 'bg-emerald-400',
+  },
+  {
+    title: 'Evidence & owner gate',
+    detail: 'Exact verbatim quote verified · Routed to Maya',
+    dot: 'bg-blue-400',
+  },
 ] as const;
 
 const memories = [
-  ['Decision', 'Acme’s annual plan is $82,000, priority support included', 'Agreement, March 10 · Approved by Maya', 'bg-secondary-50 text-secondary-800'],
-  ['Owner', 'Maya owns the Acme renewal', '#ops thread · Approved', 'bg-secondary-50 text-secondary-800'],
-  ['Superseded', 'The $84,000 suggestion', 'Replaced by the signed agreement', 'bg-amber-50 text-amber-800'],
+  {
+    kind: 'Decision',
+    statement: 'Acme’s annual plan is $82,000, priority support included',
+    evidence: 'Agreement, March 10 · Approved by Maya',
+    badge: 'border border-secondary-200 bg-secondary-50 text-secondary-800',
+    superseded: false,
+  },
+  {
+    kind: 'Owner',
+    statement: 'Maya owns the Acme renewal',
+    evidence: '#ops thread · Approved',
+    badge: 'border border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300',
+    superseded: false,
+  },
+  {
+    kind: 'Superseded',
+    statement: 'The $84,000 suggestion',
+    evidence: 'Replaced by the signed agreement',
+    badge: 'border border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300',
+    superseded: true,
+  },
 ] as const;
 
 const points = [
@@ -35,7 +64,7 @@ const points = [
 function FlowArrow() {
   return (
     <div className="flex items-center justify-center py-1 lg:py-0" aria-hidden="true">
-      <div className="relative h-8 w-0.5 overflow-hidden rounded-full bg-neutral-200 lg:h-0.5 lg:w-12">
+      <div className="relative h-8 w-0.5 overflow-hidden rounded-full bg-neutral-200 lg:h-0.5 lg:w-10">
         <span className="absolute inset-x-0 top-0 h-1/3 animate-[notrix-dream-flow_1.8s_ease-in-out_infinite] bg-[linear-gradient(180deg,transparent,#3b82f6,transparent)] motion-reduce:hidden lg:inset-y-0 lg:left-0 lg:h-auto lg:w-1/3 lg:animate-[notrix-line-flow_1.8s_ease-in-out_infinite] lg:bg-[linear-gradient(90deg,transparent,#3b82f6,transparent)]" />
       </div>
     </div>
@@ -45,7 +74,7 @@ function FlowArrow() {
 function StageLabel({ number, label }: { number: string; label: string }) {
   return (
     <p className="flex items-center gap-2 text-xs font-medium text-neutral-500">
-      <span className="font-semibold tabular-nums text-secondary-700">{number}</span>
+      <span className="font-mono font-semibold tabular-nums text-secondary-700">{number}</span>
       {label}
     </p>
   );
@@ -61,20 +90,19 @@ export function NotrixMemorySection() {
       <div className="mx-auto max-w-6xl">
         <div className="max-w-3xl">
           <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-secondary-700">
-            <Moon className="size-3.5" aria-hidden="true" /> Notrix dreams
+            <Layers className="size-3.5" aria-hidden="true" /> Memory consolidation
           </p>
           <h2
             id="memory-title"
             className="mt-4 text-balance text-3xl font-semibold tracking-[-0.015em] text-primary-950 sm:text-5xl"
           >
-            Raw facts in. Agent memory out.
+            Raw facts in. Governed memory out.
           </h2>
           <p className="mt-5 text-base leading-7 text-neutral-600 sm:text-lg">
-            Every message and document holds facts. In the background, Notrix
-            dreams over them, the way people consolidate what they learned in
-            a day: it connects related facts, settles contradictions, retires
-            what is outdated and turns what matters into memories your team
-            and your agents can rely on.
+            Every document, ticket, and Slack thread holds facts. In the
+            background, Notrix links related signals across tools, reconciles
+            contradictions, retires superseded claims, and turns verified records
+            into durable company memory.
           </p>
         </div>
 
@@ -83,26 +111,27 @@ export function NotrixMemorySection() {
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200 px-5 py-4 sm:px-7">
             <h3 className="flex items-center gap-2 text-base font-semibold text-primary-950 sm:text-lg">
               <span className="size-2 rounded-full bg-secondary-500" aria-hidden="true" />
-              How Notrix consolidates memory
+              How Notrix reconciles company memory
             </h3>
-            <span className="rounded-full border border-neutral-200 px-3 py-1 text-xs font-medium uppercase tracking-wide text-neutral-600">
-              Runs in the background
+            <span className="rounded-full border border-neutral-200 bg-neutral-50 px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-wide text-neutral-600">
+              AWS VPC · Automated
             </span>
           </div>
 
-          <div className="grid items-stretch gap-2 p-5 sm:p-7 lg:grid-cols-[1fr_auto_minmax(0,0.8fr)_auto_1.15fr] lg:gap-3">
-            {/* 1. Raw facts */}
+          <div className="grid items-stretch gap-2 p-5 sm:p-7 lg:grid-cols-[1fr_auto_1.05fr_auto_1.1fr] lg:gap-3">
+            {/* 1. Raw signals */}
             <div className="flex flex-col rounded-2xl border border-neutral-200 bg-neutral-50 p-5">
-              <StageLabel number="01" label="Raw facts, as they arrive" />
+              <StageLabel number="01" label="Raw signals, as they arrive" />
               <ul className="mt-4 space-y-2">
-                {rawFacts.map(([where, text], index) => (
+                {rawFacts.map(([where, text]) => (
                   <li
                     key={text}
-                    style={{ animationDelay: `${index * 0.6}s` }}
-                    className="flex items-baseline gap-2 rounded-lg bg-white px-3 py-2 text-sm ring-1 ring-neutral-200 motion-safe:animate-[notrix-dream-drift_6s_ease-in-out_infinite]"
+                    className="flex items-center gap-2.5 rounded-lg border border-neutral-200 bg-white px-3 py-2.5 text-sm"
                   >
-                    <span className="shrink-0 text-[11px] font-medium text-neutral-400">{where}</span>
-                    <span className="truncate text-neutral-700">{text}</span>
+                    <span className="shrink-0 rounded bg-neutral-100 px-1.5 py-0.5 font-mono text-[10.5px] font-medium text-neutral-600">
+                      {where}
+                    </span>
+                    <span className="truncate text-neutral-800">{text}</span>
                   </li>
                 ))}
               </ul>
@@ -110,39 +139,71 @@ export function NotrixMemorySection() {
 
             <FlowArrow />
 
-            {/* 2. Dreaming */}
-            <div className="relative flex flex-col items-center justify-center overflow-hidden rounded-2xl notrix-light bg-[linear-gradient(135deg,#172554,#1E3A8A_55%,#3157e8)] px-5 py-10 text-center text-white">
-              <p className="absolute left-5 top-4 text-[11px] font-semibold tabular-nums text-white/60">02</p>
-              <span className="relative flex size-16 items-center justify-center" aria-hidden="true">
-                <span className="absolute inset-0 rounded-full bg-white/10 motion-safe:animate-ping" />
-                <span className="absolute inset-2 rounded-full bg-white/15" />
-                <Moon className="relative size-7" />
-              </span>
-              <p className="mt-5 text-sm font-semibold">Notrix is dreaming</p>
-              <div className="relative mt-2 h-5 w-full text-xs text-neutral-200">
-                {dreamSteps.map((step, index) => (
-                  <span
-                    key={step}
-                    style={{ animationDelay: `${index * 2}s` }}
-                    className={`absolute inset-0 motion-safe:animate-[notrix-dream-cycle_8s_linear_infinite] motion-safe:opacity-0 ${index === 0 ? '' : 'motion-reduce:hidden'}`}
-                  >
-                    {step}…
+            {/* 2. Reconciliation engine */}
+            <div className="notrix-light relative flex flex-col justify-between overflow-hidden rounded-2xl border border-blue-400/20 bg-[linear-gradient(155deg,#0B1221,#172554_60%,#1E3A8A)] p-5 text-white">
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-300">
+                    02 · Reconciliation
                   </span>
-                ))}
+                  <span className="rounded border border-white/15 bg-white/10 px-2 py-0.5 font-mono text-[10px] text-blue-100">
+                    IN YOUR VPC
+                  </span>
+                </div>
+
+                <div className="mt-4 space-y-2.5">
+                  {pipelineSteps.map((step) => (
+                    <div
+                      key={step.title}
+                      className="rounded-xl border border-white/10 bg-white/[0.06] px-3.5 py-2.5"
+                    >
+                      <div className="flex items-center gap-2">
+                        <span className={`size-1.5 shrink-0 rounded-full ${step.dot}`} aria-hidden="true" />
+                        <p className="text-xs font-semibold text-white">{step.title}</p>
+                      </div>
+                      <p className="mt-1 text-[11px] leading-4 text-blue-100/80">
+                        {step.detail}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-4 flex items-center gap-2 border-t border-white/10 pt-3 font-mono text-[10.5px] text-blue-200/90">
+                <span className="size-1.5 rounded-full bg-emerald-400 motion-safe:animate-pulse" aria-hidden="true" />
+                <span>Append-only · Zero silent overwrites</span>
               </div>
             </div>
 
             <FlowArrow />
 
-            {/* 3. Memories */}
+            {/* 3. Governed memories */}
             <div className="flex flex-col rounded-2xl border border-neutral-200 bg-neutral-50 p-5">
-              <StageLabel number="03" label="Memories, with evidence and an owner" />
-              <ul className="mt-4 space-y-2">
-                {memories.map(([kind, statement, evidence, badge]) => (
-                  <li key={statement} className="rounded-lg bg-white p-3 ring-1 ring-neutral-200">
-                    <span className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold ${badge}`}>{kind}</span>
-                    <p className="mt-2 text-sm font-medium text-primary-950">{statement}</p>
-                    <p className="mt-1 text-xs text-neutral-500">{evidence}</p>
+              <StageLabel number="03" label="Governed memory, with evidence" />
+              <ul className="mt-4 space-y-2.5">
+                {memories.map((item) => (
+                  <li key={item.statement} className="rounded-xl border border-neutral-200 bg-white p-3.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold ${item.badge}`}>
+                        {item.kind}
+                      </span>
+                      {!item.superseded && (
+                        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-neutral-500">
+                          <CheckCircle2 className="size-3 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                          Verified
+                        </span>
+                      )}
+                    </div>
+                    <p
+                      className={`mt-2 text-sm font-medium ${
+                        item.superseded
+                          ? 'text-neutral-500 line-through decoration-neutral-400'
+                          : 'text-primary-950'
+                      }`}
+                    >
+                      {item.statement}
+                    </p>
+                    <p className="mt-1 text-xs text-neutral-500">{item.evidence}</p>
                   </li>
                 ))}
               </ul>

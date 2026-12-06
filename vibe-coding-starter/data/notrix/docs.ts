@@ -73,7 +73,7 @@ export const notrixDocGroups: NotrixDocGroup[] = [
             points: [
               {
                 title: 'Connect the tools you already use.',
-                text: 'Choose Slack channels, upload files and notes, and connect Google Drive, Notion, Confluence, Jira, SharePoint and OneDrive, Linear and GitHub. Access is read-only, and the keys go straight into Secrets Manager in your AWS account.',
+                text: 'Choose Slack channels, upload files and notes, and connect Google Drive, Notion, Confluence, Jira, Linear, GitHub, HubSpot, Salesforce, and Zendesk. Access is read-only, and connector tokens go straight into Secrets Manager in your AWS account.',
               },
               {
                 title: 'Get answers you can check.',

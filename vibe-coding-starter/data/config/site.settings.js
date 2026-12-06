@@ -5,7 +5,7 @@ const siteConfig = {
   ...metadata,
 
   // Configure analytics
-  disableAnalytics: false, // Disable all analytics on the site
+  disableAnalytics: true, // Prevent 404 / MIME console error when Vercel Web Analytics is not enabled
   analytics: {
     // By default Vercel analytics is enabled.
     //
