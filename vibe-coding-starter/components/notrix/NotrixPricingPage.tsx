@@ -77,10 +77,10 @@ export function NotrixPricingPage() {
           </p>
           <h1 className="mt-5 text-balance text-4xl font-semibold leading-[1.08] tracking-[-0.025em] text-neutral-950 sm:text-5xl">
             One plan.
-            <span className="text-secondary-700"> Everything included.</span>
+            <span className="text-secondary-700"> Your cloud, your bill.</span>
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-neutral-600 sm:text-lg">
-            A flat monthly license for your workspace. AWS hosting and AI model usage stay directly in your AWS account, with zero markup.
+            $200 a month for the Notrix software. You pay for your own AWS and your own AI model directly, to AWS and your model provider. Notrix adds no markup.
           </p>
         </div>
 
@@ -107,6 +107,7 @@ export function NotrixPricingPage() {
                   </span>
                   <span className="text-base text-neutral-500">/ month</span>
                 </div>
+                <p className="mt-1 text-sm font-medium text-neutral-700">Notrix software only. AWS and AI model costs are extra.</p>
 
                 <div className="mt-4 flex flex-wrap gap-2">
                   {['Unlimited seats', 'All 10 connectors', 'Your AWS VPC'].map((pill) => (
@@ -117,6 +118,14 @@ export function NotrixPricingPage() {
                       {pill}
                     </span>
                   ))}
+                </div>
+
+                <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-3.5 text-sm leading-6 text-amber-950">
+                  <p className="font-semibold">Not included: you pay for your AWS and your AI model</p>
+                  <ul className="mt-1.5 list-disc space-y-1 pl-5">
+                    <li><strong>AWS:</strong> Notrix runs in your AWS account, so AWS bills you directly for the database, storage and compute.</li>
+                    <li><strong>AI model:</strong> Amazon Bedrock is billed by AWS in your account, or bring your own Anthropic or OpenAI key and pay them directly.</li>
+                  </ul>
                 </div>
 
                 <p className="mt-4 text-sm leading-6 text-neutral-600">

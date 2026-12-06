@@ -225,10 +225,10 @@ export function NotrixMemorySection() {
         </div>
 
         <Link
-          href="/how-it-works#learn-and-forget"
+          href="/how-it-works"
           className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary-950 underline decoration-secondary-300 underline-offset-4 hover:decoration-secondary-600"
         >
-          How Notrix learns and forgets <ArrowRight className="size-4" aria-hidden="true" />
+          See how Notrix works <ArrowRight className="size-4" aria-hidden="true" />
         </Link>
       </div>
     </section>

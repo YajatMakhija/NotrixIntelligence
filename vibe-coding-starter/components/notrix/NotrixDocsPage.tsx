@@ -39,6 +39,10 @@ import {
 } from 'lucide-react';
 
 import { useDrawer } from '@/components/notrix/NotrixHeader';
+import {
+  notrixEyebrowClass,
+  notrixWashClass,
+} from '@/components/notrix/NotrixTheme';
 import { NotrixThemePicker } from '@/components/notrix/NotrixThemePicker';
 import {
   notrixDocGroups,
@@ -143,7 +147,7 @@ function DocsSearch({
           onChange={(event) => setQuery(event.target.value)}
           onKeyDown={(event) => event.key === 'Escape' && setQuery('')}
           placeholder="Search..."
-          className={`h-9 w-full rounded-lg border border-neutral-200 bg-neutral-50 pl-9 pr-14 text-[13px] text-neutral-950 placeholder:text-neutral-500 hover:border-neutral-300 ${focusRing}`}
+          className={`h-9 w-full rounded-lg border border-neutral-200 bg-neutral-50 pl-9 pr-14 text-[13px] text-neutral-950 placeholder:text-neutral-500 hover:border-secondary-300 focus-visible:border-secondary-400 ${focusRing}`}
         />
         {shortcut && (
           <kbd className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded border border-neutral-200 bg-white px-1.5 py-0.5 font-sans text-[10px] font-medium text-neutral-500">
@@ -196,7 +200,7 @@ function DocsNav({
     <div className="divide-y divide-neutral-200">
       {notrixDocGroups.map((group, groupIndex) => (
         <div key={group.title} className={groupIndex === 0 ? 'pb-5' : 'py-5'}>
-          <p className="px-2.5 pb-2 text-xs font-semibold text-neutral-950">
+          <p className="px-2.5 pb-2 text-xs font-semibold text-primary-950">
             {group.title}
           </p>
           <ul className="space-y-0.5">
@@ -211,12 +215,12 @@ function DocsNav({
                     aria-current={active ? 'page' : undefined}
                     className={`flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] leading-5 transition-colors ${focusRing} ${
                       active
-                        ? 'bg-neutral-100 font-medium text-neutral-950'
-                        : 'text-neutral-500 hover:bg-neutral-50 hover:text-neutral-950'
+                        ? 'bg-secondary-50 font-medium text-secondary-800 ring-1 ring-inset ring-secondary-200'
+                        : 'text-neutral-600 hover:bg-neutral-50 hover:text-primary-950'
                     }`}
                   >
                     <Icon
-                      className={`size-3.5 shrink-0 ${active ? 'text-neutral-950' : 'text-neutral-400'}`}
+                      className={`size-3.5 shrink-0 ${active ? 'text-secondary-700' : 'text-neutral-400'}`}
                       aria-hidden="true"
                     />
                     <span className="truncate">{page.title}</span>
@@ -257,8 +261,8 @@ function DocsTabs({ tabs }: { tabs: NonNullable<NotrixDocSection['tabs']> }) {
             onKeyDown={(event) => move(event, index)}
             className={`-mb-px border-b-2 px-3 py-3 text-sm font-medium ${focusRing} ${
               index === open
-                ? 'border-neutral-950 text-neutral-950'
-                : 'border-transparent text-neutral-500 hover:text-neutral-950'
+                ? 'border-secondary-600 text-secondary-700'
+                : 'border-transparent text-neutral-500 hover:text-primary-950'
             }`}
           >
             {item.label}
@@ -363,10 +367,10 @@ function CopyPageMenu({ page }: { page: NotrixDocPage }) {
       <button
         type="button"
         onClick={copy}
-        className={`inline-flex h-8 items-center gap-1.5 rounded-l-lg border border-neutral-200 bg-neutral-50 px-3 text-[13px] font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-950 ${focusRing}`}
+        className={`inline-flex h-8 items-center gap-1.5 rounded-l-lg border border-neutral-200 bg-neutral-50 px-3 text-[13px] font-medium text-neutral-700 hover:border-secondary-300 hover:bg-secondary-50/40 hover:text-primary-950 ${focusRing}`}
       >
         {copied ? (
-          <Check className="size-3.5 text-emerald-500" aria-hidden="true" />
+          <Check className="size-3.5 text-secondary-700" aria-hidden="true" />
         ) : (
           <Copy className="size-3.5" aria-hidden="true" />
         )}
@@ -377,7 +381,7 @@ function CopyPageMenu({ page }: { page: NotrixDocPage }) {
         aria-label="More page export options"
         aria-expanded={menuOpen}
         onClick={() => setMenuOpen((v) => !v)}
-        className={`-ml-px inline-flex h-8 items-center justify-center rounded-r-lg border border-neutral-200 bg-neutral-50 px-2 text-neutral-600 hover:bg-neutral-100 hover:text-neutral-950 ${focusRing}`}
+        className={`-ml-px inline-flex h-8 items-center justify-center rounded-r-lg border border-neutral-200 bg-neutral-50 px-2 text-neutral-600 hover:border-secondary-300 hover:bg-secondary-50/40 hover:text-primary-950 ${focusRing}`}
       >
         <ChevronDown className="size-3.5" aria-hidden="true" />
       </button>
@@ -421,11 +425,11 @@ function DocsBuildingBlocks() {
         {/* 1. Memory & reconciliation */}
         <Link
           href={resolveHref('memory')}
-          className={`group overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50 transition-colors hover:border-neutral-300 ${focusRing}`}
+          className={`group overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50 transition-colors hover:border-secondary-300 ${focusRing}`}
         >
-          <div className="notrix-light relative flex h-44 items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_30%_30%,#1d4ed8_0%,#0f172a_55%,#090d16_100%)] p-4">
+          <div className="notrix-light relative flex h-44 items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_28%_28%,#3157e8_0%,#172554_55%,#0B1221_100%)] p-4">
             <div
-              className="pointer-events-none absolute -right-6 -top-6 size-32 rounded-full bg-cyan-400/20 blur-2xl"
+              className="pointer-events-none absolute -right-6 -top-6 size-32 rounded-full bg-blue-400/20 blur-2xl"
               aria-hidden="true"
             />
             <div className="relative flex w-full max-w-[230px] flex-col items-center gap-2">
@@ -446,10 +450,10 @@ function DocsBuildingBlocks() {
               </span>
             </div>
           </div>
-          <div className="flex items-center justify-between border-t border-neutral-200 bg-white px-4 py-3 text-sm font-semibold text-neutral-950">
+          <div className="flex items-center justify-between border-t border-neutral-200 bg-white px-4 py-3 text-sm font-semibold text-primary-950">
             <span>Memory &amp; reconciliation</span>
             <ArrowRight
-              className="size-4 text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:text-neutral-950"
+              className="size-4 text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:text-secondary-700"
               aria-hidden="true"
             />
           </div>
@@ -458,9 +462,9 @@ function DocsBuildingBlocks() {
         {/* 2. Cited retrieval */}
         <Link
           href={resolveHref('how-notrix-answers')}
-          className={`group overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50 transition-colors hover:border-neutral-300 ${focusRing}`}
+          className={`group overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50 transition-colors hover:border-secondary-300 ${focusRing}`}
         >
-          <div className="notrix-light relative flex h-44 items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_70%_25%,#0284c7_0%,#0f172a_55%,#090d16_100%)] p-4">
+          <div className="notrix-light relative flex h-44 items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_72%_25%,#2563EB_0%,#1E3A8A_52%,#0B1221_100%)] p-4">
             <div
               className="pointer-events-none absolute -bottom-8 -left-6 size-32 rounded-full bg-blue-500/20 blur-2xl"
               aria-hidden="true"
@@ -485,10 +489,10 @@ function DocsBuildingBlocks() {
               </div>
             </div>
           </div>
-          <div className="flex items-center justify-between border-t border-neutral-200 bg-white px-4 py-3 text-sm font-semibold text-neutral-950">
+          <div className="flex items-center justify-between border-t border-neutral-200 bg-white px-4 py-3 text-sm font-semibold text-primary-950">
             <span>Cited retrieval</span>
             <ArrowRight
-              className="size-4 text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:text-neutral-950"
+              className="size-4 text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:text-secondary-700"
               aria-hidden="true"
             />
           </div>
@@ -497,9 +501,9 @@ function DocsBuildingBlocks() {
         {/* 3. Connectors & MCP */}
         <Link
           href={resolveHref('connectors')}
-          className={`group overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50 transition-colors hover:border-neutral-300 ${focusRing}`}
+          className={`group overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50 transition-colors hover:border-secondary-300 ${focusRing}`}
         >
-          <div className="notrix-light relative flex h-44 items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_30%_75%,#1e40af_0%,#0f172a_55%,#090d16_100%)] p-4">
+          <div className="notrix-light relative flex h-44 items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_30%_75%,#1D4ED8_0%,#172554_55%,#0B1221_100%)] p-4">
             <div className="relative grid w-full max-w-[236px] grid-cols-2 gap-2">
               {[
                 ['Slack', 'Channels'],
@@ -517,10 +521,10 @@ function DocsBuildingBlocks() {
               ))}
             </div>
           </div>
-          <div className="flex items-center justify-between border-t border-neutral-200 bg-white px-4 py-3 text-sm font-semibold text-neutral-950">
+          <div className="flex items-center justify-between border-t border-neutral-200 bg-white px-4 py-3 text-sm font-semibold text-primary-950">
             <span>Connectors &amp; MCP</span>
             <ArrowRight
-              className="size-4 text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:text-neutral-950"
+              className="size-4 text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:text-secondary-700"
               aria-hidden="true"
             />
           </div>
@@ -529,13 +533,13 @@ function DocsBuildingBlocks() {
         {/* 4. Private AWS VPC */}
         <Link
           href={resolveHref('trust-and-security')}
-          className={`group overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50 transition-colors hover:border-neutral-300 ${focusRing}`}
+          className={`group overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50 transition-colors hover:border-secondary-300 ${focusRing}`}
         >
-          <div className="notrix-light relative flex h-44 items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_75%_70%,#0f766e_0%,#0f172a_55%,#090d16_100%)] p-4">
+          <div className="notrix-light relative flex h-44 items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_75%_70%,#3b82f6_0%,#172554_55%,#0B1221_100%)] p-4">
             <div className="relative w-full max-w-[236px] space-y-2 rounded-xl border border-white/15 bg-[#0d1322]/95 p-3 shadow-lg">
-              <div className="flex items-center justify-between font-mono text-[10px] text-emerald-300">
+              <div className="flex items-center justify-between font-mono text-[10px] text-blue-200">
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="size-1.5 rounded-full bg-emerald-400" />
+                  <span className="size-1.5 rounded-full bg-blue-400" />
                   us-east-1 VPC
                 </span>
                 <span>KMS-CMK</span>
@@ -550,10 +554,10 @@ function DocsBuildingBlocks() {
               </div>
             </div>
           </div>
-          <div className="flex items-center justify-between border-t border-neutral-200 bg-white px-4 py-3 text-sm font-semibold text-neutral-950">
+          <div className="flex items-center justify-between border-t border-neutral-200 bg-white px-4 py-3 text-sm font-semibold text-primary-950">
             <span>AWS VPC &amp; permissions</span>
             <ArrowRight
-              className="size-4 text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:text-neutral-950"
+              className="size-4 text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:text-secondary-700"
               aria-hidden="true"
             />
           </div>
@@ -575,7 +579,7 @@ function SectionBody({ section }: { section: NotrixDocSection }) {
                 <span className="absolute bottom-0 left-[13px] top-8 w-px bg-neutral-200" aria-hidden="true" />
               )}
               <span
-                className="flex size-7 shrink-0 items-center justify-center rounded-full border border-neutral-300 bg-white text-[13px] font-semibold text-neutral-950"
+                className="flex size-7 shrink-0 items-center justify-center rounded-full border border-secondary-200 bg-secondary-50 text-[13px] font-semibold text-secondary-800"
                 aria-hidden="true"
               >
                 {stepIndex + 1}
@@ -589,7 +593,7 @@ function SectionBody({ section }: { section: NotrixDocSection }) {
         <ul className="space-y-2">
           {section.bullets.map((bullet) => (
             <li key={bullet} className="flex gap-3">
-              <span className="mt-[11px] size-1.5 shrink-0 rounded-full bg-neutral-400" aria-hidden="true" />
+              <span className="mt-[11px] size-1.5 shrink-0 rounded-full bg-secondary-500/80" aria-hidden="true" />
               {bullet}
             </li>
           ))}
@@ -598,8 +602,8 @@ function SectionBody({ section }: { section: NotrixDocSection }) {
       {section.points && (
         <ul className="grid gap-3 sm:grid-cols-2">
           {section.points.map((point) => (
-            <li key={point.title} className="rounded-xl border border-neutral-200 bg-neutral-50/70 p-5 transition-colors hover:border-neutral-300">
-              <p className="font-semibold leading-6 text-neutral-950">
+            <li key={point.title} className="rounded-xl border border-neutral-200 bg-neutral-50/70 p-5 transition-colors hover:border-secondary-300">
+              <p className="font-semibold leading-6 text-primary-950">
                 {point.title.replace(/\.$/, '')}
               </p>
               <p className="mt-1.5 text-[15px] leading-6 text-neutral-600">
@@ -661,13 +665,25 @@ export function NotrixDocsPage({ slug }: { slug: string }) {
   const activeSection = useActiveSection(sectionIds);
 
   return (
-    <div className="min-w-0 xl:grid xl:grid-cols-[minmax(0,1fr)_15rem]">
-      <main className="min-w-0 px-5 pb-12 pt-10 sm:px-8 lg:px-14 lg:pt-12">
+    <div className="relative min-w-0 xl:grid xl:grid-cols-[minmax(0,1fr)_15rem]">
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-x-0 top-0 h-72 opacity-60 [mask-image:linear-gradient(to_bottom,black_30%,transparent)] dark:hidden ${notrixWashClass}`}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 hidden h-[34rem] bg-[radial-gradient(62%_56%_at_76%_0%,rgba(37,99,235,0.22),rgba(29,78,216,0.09)_44%,transparent_76%),radial-gradient(44%_38%_at_16%_14%,rgba(30,58,138,0.16),transparent_70%)] dark:block"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-24 right-0 hidden h-[28rem] w-[36rem] bg-[radial-gradient(ellipse_at_85%_55%,rgba(37,99,235,0.12),rgba(23,37,84,0.05)_48%,transparent_72%)] dark:block"
+      />
+      <main className="relative z-10 min-w-0 px-5 pb-12 pt-10 sm:px-8 lg:px-14 lg:pt-12">
         <article key={page.slug} className="docs-enter mx-auto max-w-[46rem]">
-          <p className="text-xs font-medium text-neutral-500">{group?.title}</p>
+          <p className={notrixEyebrowClass}>{group?.title}</p>
 
           <div className="mt-2 flex flex-wrap items-start justify-between gap-4">
-            <h1 className="text-balance font-display text-3xl font-semibold leading-[1.15] tracking-[-0.025em] text-neutral-950 sm:text-[2.2rem]">
+            <h1 className="text-balance font-display text-3xl font-semibold leading-[1.15] tracking-[-0.025em] text-primary-950 sm:text-[2.2rem]">
               {page.title}
             </h1>
             <CopyPageMenu page={page} />
@@ -683,11 +699,11 @@ export function NotrixDocsPage({ slug }: { slug: string }) {
             const id = notrixDocSectionId(section.title);
             return (
               <section key={section.title} id={id} className="mt-12 scroll-mt-32">
-                <h2 className="group/h font-display text-2xl font-bold tracking-[-0.01em] text-neutral-950">
+                <h2 className="group/h font-display text-2xl font-bold tracking-[-0.01em] text-primary-950">
                   <a href={`#${id}`} className={`inline-flex items-center gap-2 rounded ${focusRing}`}>
                     {section.title}
                     <Hash
-                      className="size-4 text-neutral-400 opacity-0 transition-opacity group-hover/h:opacity-100"
+                      className="size-4 text-secondary-600 opacity-0 transition-opacity group-hover/h:opacity-100"
                       aria-hidden="true"
                     />
                   </a>
@@ -701,12 +717,12 @@ export function NotrixDocsPage({ slug }: { slug: string }) {
             {previous ? (
               <Link
                 href={notrixDocHref(previous)}
-                className={`group rounded-xl border border-neutral-200 p-4 hover:border-neutral-300 ${focusRing}`}
+                className={`group rounded-xl border border-neutral-200 p-4 transition-colors hover:border-secondary-300 ${focusRing}`}
               >
                 <span className="flex items-center gap-1 text-[13px] text-neutral-500">
-                  <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5" aria-hidden="true" /> Previous
+                  <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5 group-hover:text-secondary-700" aria-hidden="true" /> Previous
                 </span>
-                <span className="mt-1 block font-semibold text-neutral-950">{previous.title}</span>
+                <span className="mt-1 block font-semibold text-primary-950">{previous.title}</span>
               </Link>
             ) : (
               <span />
@@ -714,12 +730,12 @@ export function NotrixDocsPage({ slug }: { slug: string }) {
             {next && (
               <Link
                 href={notrixDocHref(next)}
-                className={`group rounded-xl border border-neutral-200 p-4 text-right hover:border-neutral-300 ${focusRing}`}
+                className={`group rounded-xl border border-neutral-200 p-4 text-right transition-colors hover:border-secondary-300 ${focusRing}`}
               >
                 <span className="flex items-center justify-end gap-1 text-[13px] text-neutral-500">
-                  Next <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                  Next <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:text-secondary-700" aria-hidden="true" />
                 </span>
-                <span className="mt-1 block font-semibold text-neutral-950">{next.title}</span>
+                <span className="mt-1 block font-semibold text-primary-950">{next.title}</span>
               </Link>
             )}
           </nav>
@@ -730,7 +746,7 @@ export function NotrixDocsPage({ slug }: { slug: string }) {
               Need help?{' '}
               <a
                 href="mailto:yajat@notrix.si"
-                className={`font-medium text-neutral-950 underline-offset-4 hover:underline ${focusRing}`}
+                className={`font-medium text-primary-950 underline decoration-secondary-300 underline-offset-4 hover:decoration-secondary-600 ${focusRing}`}
               >
                 Contact support
               </a>{' '}
@@ -739,7 +755,7 @@ export function NotrixDocsPage({ slug }: { slug: string }) {
                 href={notrixCalendlyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`font-medium text-neutral-950 underline-offset-4 hover:underline ${focusRing}`}
+                className={`font-medium text-primary-950 underline decoration-secondary-300 underline-offset-4 hover:decoration-secondary-600 ${focusRing}`}
               >
                 book a call
               </a>
@@ -749,10 +765,10 @@ export function NotrixDocsPage({ slug }: { slug: string }) {
         </article>
       </main>
 
-      <aside className="hidden xl:block">
+      <aside className="relative z-10 hidden xl:block">
         <nav aria-label="On this page" className="sticky top-[6.75rem] py-12 pr-6">
           <p className="flex items-center gap-2 text-xs font-medium text-neutral-500">
-            <AlignLeft className="size-3.5" aria-hidden="true" />
+            <AlignLeft className="size-3.5 text-secondary-700" aria-hidden="true" />
             On this page
           </p>
           <ul className="mt-3 space-y-2">
@@ -765,8 +781,8 @@ export function NotrixDocsPage({ slug }: { slug: string }) {
                     href={`#${id}`}
                     className={`block text-[13px] leading-5 transition-colors ${focusRing} ${
                       active
-                        ? 'font-semibold text-neutral-950'
-                        : 'text-neutral-500 hover:text-neutral-950'
+                        ? 'font-semibold text-secondary-700'
+                        : 'text-neutral-500 hover:text-primary-950'
                     }`}
                   >
                     {section.title}
@@ -889,8 +905,8 @@ export function NotrixDocsShell({ children }: { children: React.ReactNode }) {
                 href={notrixDocHref(target)}
                 className={`-mb-px inline-flex h-full shrink-0 items-center gap-2 border-b-2 text-[13px] transition-colors ${focusRing} ${
                   selected
-                    ? 'border-neutral-950 font-medium text-neutral-950'
-                    : 'border-transparent text-neutral-500 hover:text-neutral-950'
+                    ? 'border-secondary-600 font-semibold text-secondary-700'
+                    : 'border-transparent text-neutral-500 hover:text-primary-950'
                 }`}
               >
                 <Icon className="size-3.5" aria-hidden="true" />

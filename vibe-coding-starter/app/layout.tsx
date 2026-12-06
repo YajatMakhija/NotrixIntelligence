@@ -126,7 +126,7 @@ export default function RootLayout({
         />
       </head>
 
-      <body className="flex flex-col bg-white text-black antialiased dark:bg-gray-950 dark:text-white min-h-screen">
+      <body className="flex flex-col bg-white text-black antialiased dark:bg-black dark:text-white min-h-screen">
         <ThemeProviders>
           <AnalyticsWrapper />
 

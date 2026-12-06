@@ -29,9 +29,9 @@
   }
 
   .dark {
-    --background: 20 14.3% 4.1%;
+    --background: 0 0% 0%;
     --foreground: 0 0% 95%;
-    --card: 24 9.8% 10%;
+    --card: 0 0% 4%;
     --card-foreground: 0 0% 95%;
     --popover: 0 0% 9%;
     --popover-foreground: 0 0% 95%;
@@ -489,11 +489,11 @@ input:-webkit-autofill:focus {
     --s-950: 23 37 84;
 }
 .dark .notrix-site {
-    --white: 13 12 20;
-    --wash-blue: 23 30 66;
-    --n-50: 15 14 23; /* tinted like --white so neutral-50 sections join the page without a seam */
-    --n-100: 23 23 23;
-    --n-200: 38 38 38;
+    --white: 0 0 0;
+    --wash-blue: 12 20 46;
+    --n-50: 10 10 12; /* subtle dark elevation over pure black while preserving card contrast */
+    --n-100: 18 18 20;
+    --n-200: 34 34 38;
     --n-300: 64 64 64;
     --n-400: 82 82 82;
     --n-500: 115 115 115;

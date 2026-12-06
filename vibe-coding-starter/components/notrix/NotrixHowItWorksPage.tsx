@@ -2,17 +2,10 @@ import Link from 'next/link';
 import {
   ArrowRight,
   BellRing,
-  BookCheck,
   Check,
   Cloud,
-  Eraser,
   FileClock,
-  History,
-  PauseCircle,
-  PenLine,
   ShieldCheck,
-  Sparkles,
-  ThumbsDown,
 } from 'lucide-react';
 
 import { NotrixDemoDialog, NotrixDemoTrigger } from '@/components/notrix/NotrixDemoDialog';
@@ -66,26 +59,6 @@ const steps = [
   },
 ] as const;
 
-const learnPoints = [
-  [Sparkles, 'Notrix proposes', 'Notrix suggests decisions and commitments it finds in your sources, each tied to the exact quote it came from.'],
-  [BookCheck, 'An owner approves', 'Nothing proposed is used in answers until an accountable person approves it, edits it or rejects it.'],
-  [PenLine, 'You can teach it directly', 'Add a short owner note, such as a decision from a call. It is indexed and cited like any other source.'],
-  [History, 'Every change is kept', 'Edits create a new revision with a reason. The full history stays visible, so you can see what changed and who changed it.'],
-] as const;
-
-const forgetPoints = [
-  [ThumbsDown, 'Mark an answer wrong', 'Opens a correction with the evidence behind the answer, so you fix the cause, not the symptom.'],
-  [FileClock, 'Replace or withdraw', 'Upload the newer document or withdraw a memory. Knowledge that depended on the old version is flagged for review.'],
-  [PauseCircle, 'Suspend a source', 'Stops it being searched or downloaded right away, while keeping the data in case you change your mind.'],
-  [Eraser, 'Delete it for good', 'Access is fenced first, then files, passages, versions, memories and receipts are removed in tracked steps you can check.'],
-] as const;
-
-const memoryTimeline = [
-  ['Proposed', 'Renewal price is $84,000', 'From the pricing discussion', 'bg-neutral-100 text-neutral-600'],
-  ['Superseded', 'Replaced after the agreement was signed', 'Linked to the new memory', 'bg-amber-50 text-amber-800'],
-  ['Approved', 'Renewal price is $82,000, priority support excluded', 'Quote from the approved agreement', 'bg-secondary-50 text-secondary-800'],
-] as const;
-
 const automations = [
   [BellRing, 'Digests', 'A short summary of new decisions and changes in the channels you choose.'],
   [FileClock, 'Stale knowledge alerts', 'A nudge to the owner when a memory’s source has changed and needs another look.'],
@@ -100,20 +73,6 @@ function SectionHeading({ eyebrow, title, body }: { eyebrow: string; title: stri
         {title}
       </h2>
       <p className="mt-5 text-base leading-7 text-neutral-600 sm:text-lg">{body}</p>
-    </div>
-  );
-}
-
-function PointGrid({ points }: { points: readonly (readonly [typeof Check, string, string])[] }) {
-  return (
-    <div className="grid gap-3 sm:grid-cols-2">
-      {points.map(([Icon, title, body]) => (
-        <article key={title} className={`p-5 ${notrixGlassCardClass}`}>
-          <Icon className="size-5 text-secondary-700" aria-hidden="true" />
-          <h4 className="mt-3 font-semibold text-primary-950">{title}</h4>
-          <p className="mt-2 text-sm leading-6 text-neutral-600">{body}</p>
-        </article>
-      ))}
     </div>
   );
 }
@@ -134,8 +93,7 @@ export function NotrixHowItWorksPage() {
               Follow one question through Notrix.
             </h1>
             <p className="mt-6 max-w-xl text-pretty text-base leading-6 text-neutral-600 sm:text-lg sm:leading-7">
-              From connecting a source to a cited answer, then learning the
-              right fact and forgetting the wrong one. All of it runs in your
+              From connecting a source to a cited answer. All of it runs in your
               own AWS account.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -250,51 +208,6 @@ export function NotrixHowItWorksPage() {
               </ol>
             </article>
           </div>
-        </div>
-      </section>
-
-      <section id="learn-and-forget" className={`scroll-mt-24 px-5 py-20 sm:px-6 sm:py-24 ${notrixWashClass}`}>
-        <div className="mx-auto max-w-6xl">
-          <SectionHeading
-            eyebrow="Learn and forget"
-            title="Knowledge you can correct, not just collect."
-            body="Companies change their minds. Notrix keeps memory as a claim with evidence and an owner, so the right fact wins and the wrong one can be removed."
-          />
-
-          <div className="mt-12 grid gap-10 lg:grid-cols-2">
-            <div>
-              <h3 className="text-xl font-semibold text-primary-950">Learn</h3>
-              <div className="mt-5">
-                <PointGrid points={learnPoints} />
-              </div>
-            </div>
-            <div>
-              <h3 className="text-xl font-semibold text-primary-950">Forget</h3>
-              <div className="mt-5">
-                <PointGrid points={forgetPoints} />
-              </div>
-            </div>
-          </div>
-
-          <NotrixGlassFrame className="mt-12" innerClassName="p-5 sm:p-8">
-            <p className="text-xs font-medium text-neutral-500">In the example: the Acme renewal memory</p>
-            <ol className="mt-5 grid gap-3 md:grid-cols-3">
-              {memoryTimeline.map(([status, statement, evidence, badge]) => (
-                <li key={status} className="rounded-xl bg-white/90 p-4 shadow-sm ring-1 ring-neutral-200">
-                  <span className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold ${badge}`}>
-                    {status}
-                  </span>
-                  <p className="mt-3 text-sm font-medium text-primary-950">{statement}</p>
-                  <p className="mt-1 text-xs text-neutral-500">{evidence}</p>
-                </li>
-              ))}
-            </ol>
-            <p className="mt-5 text-xs leading-5 text-neutral-500">
-              Approval means an accountable person approved that version. It is
-              not a promise the fact is still current, which is why sources that
-              change send dependent memories back for review.
-            </p>
-          </NotrixGlassFrame>
         </div>
       </section>
 
