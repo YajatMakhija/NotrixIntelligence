@@ -240,7 +240,7 @@ export const notrixDocGroups: NotrixDocGroup[] = [
               },
               {
                 title: 'Amazon Bedrock model access.',
-                text: 'Amazon Titan Text Embeddings V2 and Amazon Nova Lite must be usable in that account and region.',
+                text: 'Amazon Titan Text Embeddings V2 and Amazon Nova Lite must be usable in that account and region. If the account is in an AWS Organization, its policies must also allow Bedrock and the other services the install uses.',
               },
             ],
           },
@@ -370,8 +370,9 @@ export const notrixDocGroups: NotrixDocGroup[] = [
             title: 'Check model access',
             steps: [
               'Sign in to the AWS account you will install in and open Amazon Bedrock in us-east-1.',
-              'Open Model access and check that both models are available. If either is not, request access and wait until it shows as granted.',
-              'Optional: in the Bedrock playground, send one short message to Nova Lite to confirm it answers.',
+              'If your console shows a Model access page, check that Titan Text Embeddings V2 and Nova Lite are granted. If either is not, request access and wait until it shows as granted.',
+              'In the Bedrock playground (Chat / Text), pick Nova Lite and send one short message. An answer means Bedrock is ready. In newer consoles this first use is also what turns the model on.',
+              'The person or role doing this needs permission to use Bedrock (an administrator has it).',
             ],
             note:
               'A new AWS account sometimes answers “Operation not allowed” even with access granted. If that happens, open a free AWS Support case and ask for Bedrock to be enabled before you install. If answers later fail with “not authorized”, check Model access first.',
@@ -381,6 +382,35 @@ export const notrixDocGroups: NotrixDocGroup[] = [
             paragraphs: [
               'New AWS accounts start with low Bedrock limits. For a small team that is enough. If many people will ask questions at once, or you will connect a lot of data, ask for higher limits for Nova Lite and Titan Text Embeddings in Service Quotas before you roll out. Your installation sends an alert when the model is throttling calls.',
               'Want a different answer model? After the install, an owner can switch answers to your own Anthropic or OpenAI key under Installation. The key is stored in Secrets Manager in your account, and the search index stays on Bedrock.',
+            ],
+          },
+          {
+            title: 'AWS services the install uses',
+            paragraphs: [
+              'Everything Notrix runs is created by the install in your account, in us-east-1. Nothing needs to be set up by hand, but these services must be allowed for that account and region:',
+            ],
+            bullets: [
+              'Amazon Bedrock: answers and the search index.',
+              'AWS CloudFormation and IAM: the two stacks you create, and the roles they make.',
+              'Amazon ECS on AWS Fargate, Amazon ECR, Application Load Balancer, Amazon API Gateway, AWS WAF and Amazon VPC: run and protect the Notrix service. The software image is pulled from Notrix’s registry.',
+              'Amazon RDS for PostgreSQL and Amazon S3: your database and files.',
+              'AWS KMS and AWS Secrets Manager: encryption and connector keys.',
+              'Amazon SQS, Amazon EventBridge Scheduler and AWS Lambda: background work and daily scheduled jobs.',
+              'Amazon CloudWatch and Amazon SNS: logs, alarms and alarm emails.',
+            ],
+            note:
+              'A brand-new AWS account can start with low limits for Fargate, RDS or Bedrock. If the install fails with a limit or quota message, raise it in Service Quotas (us-east-1) and choose Prepare a retry in Notrix.',
+          },
+          {
+            title: 'If your account is in an AWS Organization',
+            paragraphs: [
+              'Many companies manage AWS accounts through AWS Organizations. Its policies (service control policies and resource control policies) can block an install even when you are an administrator, and the stack rolls back with “explicit deny” in its events.',
+            ],
+            steps: [
+              'Ask whoever manages your AWS Organization to check the policies that apply to the account you will install in.',
+              'They must allow us-east-1, every service listed above, and Amazon Bedrock models Titan Text Embeddings V2 and Nova Lite.',
+              'They must not block pulling container images from another AWS account’s ECR registry: the Notrix software is pulled from Notrix’s registry, only by your installation’s own role.',
+              'If an install already rolled back, fix the policy, then choose Prepare a retry under Installation and create the stack again.',
             ],
           },
           {
@@ -972,19 +1002,20 @@ export const notrixDocGroups: NotrixDocGroup[] = [
       connectorPage(
         'google-drive',
         'Google Drive',
-        'Notrix reads Drive through a service account in your own Google Cloud project. You decide what it sees by sharing folders with it.',
+        'Notrix reads Drive through a service account in your own Google Cloud project. You decide what it sees by sharing a folder with it.',
         [
-          'In Google Cloud (your own project), create a service account and turn on the Google Drive API.',
-          'Create a JSON key for the service account and paste it into Notrix.',
-          'In Google Drive, share the folders or shared drives Notrix should read with the service account’s email, as Viewer.',
-          'Back in Notrix, pick the folders or shared drives to read.',
+          'In Google Cloud (your own project), turn on the Google Drive API and create a service account.',
+          'Create a JSON key for the service account and paste it into Notrix (Integrations → Google Drive → Connect).',
+          'In Google Drive, create a folder (for example “Notrix”) and share it with the service account’s email (it ends in .iam.gserviceaccount.com) as Viewer. Share the folder, not single files: files shared on their own do not appear in Notrix.',
+          'Put the files Notrix should read in that folder. Subfolders are included.',
+          'Back in Notrix, click Choose what to read, tick the folder, then Save selection. The first sync starts right away; after that Notrix picks up new files in the folder every 10 minutes.',
         ],
         [
           'Google Docs, Slides and Sheets, PDFs, Office files and text files.',
           'The whole folder tree under each folder you pick.',
         ],
         [
-          'Only folders and shared drives shared with the service account appear.',
+          'Only folders and shared drives shared with the service account appear. To add a single file, move it into a shared folder.',
           'Up to 2,000 folders per folder you pick. Beyond that the tree is cut; split it into smaller folders.',
           'The picker lists the first 100 shared drives.',
           'Unsupported file types are skipped.',
@@ -995,9 +1026,10 @@ export const notrixDocGroups: NotrixDocGroup[] = [
         'Notion',
         'Notrix reads the Notion pages you share with an internal integration.',
         [
-          'In Notion, open Settings → Connections → Develop or manage integrations, and create an internal integration with Read content.',
-          'Copy its secret and paste it into Notrix.',
-          'Share the pages Notrix should read with the integration (… menu → Connections → add it). Sub-pages are included.',
+          'In Notion, open Settings → Developers and create a new integration (internal, with Read content only).',
+          'Copy its key (the Internal Integration Secret) and paste it into Notrix (Integrations → Notion → Connect).',
+          'Give the integration access to your pages: open each top-level page → ••• menu → Connections → add the integration. Sub-pages are included.',
+          'Back in Notrix, click Choose what to read, tick the pages, then Save selection.',
         ],
         ['Pages shared with the integration, and their sub-pages.'],
         [
