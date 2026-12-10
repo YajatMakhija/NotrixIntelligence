@@ -73,7 +73,7 @@ export const notrixDocGroups: NotrixDocGroup[] = [
             points: [
               {
                 title: 'Connect the tools you already use.',
-                text: 'Choose Slack channels, upload files and notes, and connect Google Drive, Notion, Confluence, Jira, Linear, GitHub, HubSpot, Salesforce, and Zendesk. Access is read-only, and connector tokens go straight into Secrets Manager in your AWS account.',
+                text: 'Choose Slack channels, upload files and notes, and connect Google Drive, Notion, Confluence, SharePoint, Outlook email, Microsoft Teams, Jira, Linear, GitHub, HubSpot, Salesforce, and Zendesk. Access is read-only, and connector tokens go straight into Secrets Manager in your AWS account.',
               },
               {
                 title: 'Get answers you can check.',
@@ -952,14 +952,14 @@ export const notrixDocGroups: NotrixDocGroup[] = [
         slug: 'connectors',
         title: 'How connectors work',
         intro:
-          'Notrix connects to ten tools besides Slack. You create a read-only key in each tool and paste it into Notrix. The key goes straight into your own AWS account; no Notrix server ever holds it.',
+          'Notrix connects to twelve tools besides Slack. You create a read-only key in each tool and paste it into Notrix. The key goes straight into your own AWS account; no Notrix server ever holds it.',
         sections: [
           {
             title: 'Connect a tool',
             steps: [
               'Open Integrations → Tools and pick the tool. Follow the short setup steps shown there (also on the page for each tool here).',
               'Paste the key. Notrix checks it with one call and shows whose account it is.',
-              'Pick what to read: folders, spaces, projects, sites or teams. Up to 50 per connection.',
+              'Pick what to read: folders, spaces, projects, sites, teams, mailboxes or channels. Up to 50 per connection.',
               'Approve the size estimate. Nothing is read before you approve.',
             ],
           },
@@ -968,7 +968,7 @@ export const notrixDocGroups: NotrixDocGroup[] = [
             bullets: [
               'First import: everything you picked is read once. The page shows “Importing”, the items so far and since when. Answers may miss things from that tool until it finishes.',
               'Updates: after that, only changes are read, every 10 minutes.',
-              'Deleted items disappear within a day (SharePoint on the next sync).',
+              'Deleted items disappear within a day (SharePoint and Outlook on the next sync).',
               'A file that cannot be read is skipped and counted. It never stops the import.',
               'If the tool asks Notrix to slow down, it waits and continues where it stopped.',
             ],
@@ -1078,6 +1078,53 @@ export const notrixDocGroups: NotrixDocGroup[] = [
           'Deletions show up on the next sync.',
         ],
         ['The picker lists the first 200 sites.'],
+      ),
+      connectorPage(
+        'outlook',
+        'Outlook email',
+        'Notrix reads email from the mailboxes you pick, through an app you register in your own Microsoft Entra tenant. Email is visible to owners only until you share the connection.',
+        [
+          'In Microsoft Entra, register an app and add the Microsoft Graph application permissions Mail.Read and User.Read.All, then grant admin consent.',
+          'Mail.Read reaches every mailbox in your tenant. To limit the app to the mailboxes Notrix should read, restrict it in Exchange Online (RBAC for Applications, or an application access policy).',
+          'Create a client secret, then paste the tenant ID, client ID and secret value into Notrix (Integrations → Outlook email → Connect).',
+          'Pick the mailboxes to read.',
+        ],
+        [
+          'Inbox and Sent Items of each mailbox you pick, from the last 12 months.',
+          'The new text of each email with its sender, recipients and date. Quoted earlier messages are left out, so a thread is not stored over and over.',
+          'New email every 10 minutes. Deleted or moved email disappears on the next sync.',
+        ],
+        [
+          'No attachments, and no folders other than Inbox and Sent Items.',
+          'An email sent between two mailboxes you pick is stored once for each mailbox.',
+          'The picker lists the first 999 mailboxes.',
+        ],
+        [
+          {
+            title: 'Private by default',
+            note: 'Email often holds personal and customer information. Unlike other tools, an Outlook connection starts owner-only. Share it only with people who should read that mail.',
+          },
+        ],
+      ),
+      connectorPage(
+        'teams',
+        'Microsoft Teams',
+        'Notrix reads the Teams channels you pick, through an app you register in your own Microsoft Entra tenant. Learning is on by default, so decisions and owners in threads become memories to review.',
+        [
+          'In Microsoft Entra, register an app and add the Microsoft Graph application permissions Team.ReadBasic.All, Channel.ReadBasic.All and ChannelMessage.Read.All, then grant admin consent.',
+          'Create a client secret, then paste the tenant ID, client ID and secret value into Notrix (Integrations → Microsoft Teams → Connect).',
+          'Pick the channels to read.',
+        ],
+        [
+          'Each thread in the channels you pick, the post and its replies, as one item with who wrote what and when.',
+          'A new reply on an old thread is picked up within 10 minutes.',
+        ],
+        [
+          'Standard channels only. Private and shared channels are not listed, because their members differ from the rest of the team.',
+          'No one-to-one or group chats, and no files shared in channels (connect SharePoint for those).',
+          'Notrix does not answer inside Teams yet; ask on the Agent page or in Slack.',
+          'The picker lists channels from the first 100 teams.',
+        ],
       ),
       connectorPage(
         'linear',
