@@ -30,7 +30,7 @@ type CapabilityId = (typeof capabilities)[number]['id'];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const CYCLE_MS = 7500;
-const FIND_QUERY = 'Acme annual subscription';
+const FIND_QUERY = 'in-VPC hybrid retrieval · ACL-filtered';
 const BEST_MATCH: RecordId = 'agreement';
 
 function SourceIcon({ discussion = false }: { discussion?: boolean }) {
@@ -148,15 +148,15 @@ function FindView({
       <div className="mb-2 mt-5 flex items-center justify-between text-xs text-neutral-500" aria-live="polite">
         <span>
           {searching
-            ? 'Searching Google Drive and Slack…'
+            ? 'Searching connected VPC sources…'
             : shown === 0
-              ? 'Sources connected for this example'
+              ? 'Connected workspace sources'
               : done
                 ? 'Best match first: the approved record'
                 : 'Finding related records…'}
         </span>
         <span className="tabular-nums">
-          {shown} of {companyRecords.length} records · 2 tools
+          {shown} of {companyRecords.length} stages · 12 connectors
         </span>
       </div>
 
@@ -280,8 +280,8 @@ function CapabilityView({
           />
           Notrix
         </span>
-        <span className="rounded-full bg-neutral-100 px-2.5 py-1 text-xs text-neutral-600">
-          Illustrative company records
+        <span className="rounded-full bg-neutral-100 px-2.5 py-1 font-mono text-[11px] text-neutral-600">
+          AWS VPC · Runtime spec
         </span>
       </div>
 
@@ -293,10 +293,10 @@ function CapabilityView({
         <div className="flex flex-1 flex-col p-5 sm:p-7">
           <div>
             <h4 className="text-lg font-medium text-primary-950">
-              One agreement. A documented history.
+              Append-only memory lifecycle.
             </h4>
             <p className="mt-2 text-sm leading-relaxed text-neutral-600">
-              The figures changed. Their status matters.
+              Every record carries its ingestion stage, review status, and source lineage.
             </p>
           </div>
           <ol className="relative mt-6">
@@ -353,10 +353,10 @@ function CapabilityView({
                   </p>
                   <p className="mt-1 text-sm leading-relaxed text-neutral-600">
                     {index === 0
-                      ? 'Initial annual subscription proposal.'
+                      ? 'Encrypted in your VPC with source ACLs attached at ingestion.'
                       : index === 1
-                        ? 'Conditional on priority support. No approval recorded.'
-                        : 'Priority support included. Approved by Maya.'}
+                        ? 'Extracted from live channels and tickets; held until owner review.'
+                        : 'Approved by an owner, versioned, and linked to its verbatim passage.'}
                   </p>
                 </div>
               </motion.li>
@@ -368,8 +368,7 @@ function CapabilityView({
             transition={{ duration: 0.35, delay: 0.45, ease: EASE }}
             className="mt-5 rounded-xl bg-neutral-50 p-4 text-sm leading-relaxed text-neutral-600"
           >
-            The March 10 agreement records the approved price. The March 8
-            message remains a conditional suggestion.
+            Unapproved discussions never silently overwrite an approved record. Prior revisions remain inspectable in audit history.
           </motion.p>
           <button
             type="button"
@@ -379,7 +378,7 @@ function CapabilityView({
             }}
             className="mt-6 inline-flex min-h-11 items-center gap-2 self-start rounded-sm text-sm font-medium text-secondary-700 hover:text-secondary-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-600"
           >
-            Inspect approved agreement
+            Inspect citation contract
             <ArrowRight className="size-4" aria-hidden="true" />
           </button>
         </div>
@@ -607,14 +606,14 @@ export function NotrixCapabilitiesSection() {
                   </p>
                   <div className="mt-7 border-t border-neutral-200 pt-5">
                     <p className="text-xs font-medium text-neutral-500">
-                      In this example
+                      How it works in your VPC
                     </p>
                     <p className="mt-2 max-w-md text-sm leading-relaxed text-neutral-700">
                       {activeIndex === 0
-                        ? 'Three Acme records, connected across Google Drive and Slack. Select a record to read its supporting passage.'
+                        ? 'Select any stage on the right to inspect how sources, signals, and approved memories are structured.'
                         : activeIndex === 1
-                          ? 'An initial proposal, a conditional suggestion, and an approved agreement. Review the status of each record.'
-                          : 'Read the exact source passage with its date, status, and supporting context.'}
+                          ? 'Every memory transitions through explicit review states with full revision history.'
+                          : 'Inspect the source passage, permissions check, and refusal guardrail returned on every answer.'}
                     </p>
                     <dl className="mt-5 divide-y divide-neutral-200">
                       {currentCapability.facts.map(([label, value]) => (
@@ -647,10 +646,7 @@ export function NotrixCapabilitiesSection() {
           </div>
         </Tabs>
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-xs leading-relaxed text-neutral-500">
-            Illustrative records. No customer data is shown.
-          </p>
+        <div className="mt-6 flex flex-wrap items-center justify-end gap-3">
           <Link
             href="/product"
             className="inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium text-neutral-700 underline decoration-secondary-300 underline-offset-8 hover:text-primary-950 hover:decoration-secondary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-600 focus-visible:ring-offset-4"

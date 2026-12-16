@@ -6,7 +6,6 @@ import {
   Cloud,
   Cpu,
   Database,
-  FileCheck2,
   HardDrive,
   KeyRound,
   Server,
@@ -44,7 +43,7 @@ const faqs = [
   ],
   [
     'Which sources can we connect?',
-    'Slack, Google Drive, Notion, GitHub, Jira, Linear, Confluence, HubSpot, Salesforce and Zendesk, plus PDF, Office and Markdown file uploads. Your AI agents can also use Notrix memory through MCP.',
+    'Slack, Google Drive, Notion, Confluence, Jira, GitHub, Linear, HubSpot, Salesforce, Zendesk, Outlook, and Microsoft Teams, plus PDF, Office, and Markdown file uploads. Your AI agents can also use Notrix memory through read-only MCP.',
   ],
   [
     'Where is our knowledge stored?',
@@ -189,6 +188,38 @@ const integrations = [
       </svg>
     ),
   },
+  {
+    name: 'Outlook',
+    purpose: 'Mailboxes & threads',
+    icon: (
+      <svg viewBox="0 0 24 24" className="size-6 shrink-0" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="2" fill="#0078D4" />
+        <path
+          d="M4 7.5 12 13l8-5.5"
+          fill="none"
+          stroke="#FFFFFF"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    ),
+  },
+  {
+    name: 'Microsoft Teams',
+    purpose: 'Channels & chats',
+    icon: (
+      <svg viewBox="0 0 24 24" className="size-6 shrink-0" aria-hidden="true">
+        <circle cx="15.5" cy="7.5" r="2.5" fill="#5059C9" />
+        <path
+          d="M12.5 11.5h5a2 2 0 0 1 2 2v3.5a3 3 0 0 1-3 3h-1a3 3 0 0 1-3-3v-5.5Z"
+          fill="#5059C9"
+        />
+        <rect x="4" y="6.5" width="10" height="10" rx="1.8" fill="#7B83EB" />
+        <path d="M6.8 9.8h4.4M9 9.8v4.5" stroke="#FFFFFF" strokeWidth="1.6" strokeLinecap="round" />
+      </svg>
+    ),
+  },
 ] as const;
 
 export function NotrixHomeSections() {
@@ -205,130 +236,6 @@ export function NotrixHomeSections() {
       <NotrixReveal>
         <NotrixMemorySection />
       </NotrixReveal>
-
-      <section
-        id="how-it-works"
-        className="scroll-mt-24 px-5 py-16 sm:px-6 sm:py-20"
-      >
-        <NotrixReveal className="mx-auto max-w-6xl">
-          <div className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-secondary-700">
-              How it works
-            </p>
-            <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.015em] text-primary-950 sm:text-5xl">
-              From scattered knowledge to shared understanding.
-            </h2>
-            <p className="mt-4 text-base leading-7 text-neutral-600 sm:text-lg">
-              Deploy inside your AWS account, connect your tools with source permissions intact, and get cited answers across Slack and AI agents.
-            </p>
-          </div>
-
-          <div className="mt-12 grid gap-4 lg:grid-cols-3">
-            {/* Step 01 */}
-            <NotrixReveal delay={0}>
-              <article className="flex h-full flex-col justify-between rounded-2xl border border-neutral-200 bg-white p-6">
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-secondary-700">
-                      Step 01
-                    </span>
-                    <Cloud className="size-4 text-neutral-400" aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-3 text-lg font-semibold text-primary-950">
-                    Deploy in your AWS VPC
-                  </h3>
-                  <p className="mt-2 text-sm leading-6 text-neutral-600">
-                    Launch the private data plane in your own AWS account in two CloudFormation steps.
-                  </p>
-                </div>
-                <div className="mt-6 space-y-2 rounded-xl border border-neutral-200 bg-neutral-50 p-3.5 font-mono text-[11px]">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-neutral-500">Stack</span>
-                    <span className="font-medium text-neutral-900">notrix-vpc-prod</span>
-                  </div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-neutral-500">Encryption</span>
-                    <span className="font-medium text-neutral-900">Customer KMS-CMK</span>
-                  </div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-neutral-500">Network</span>
-                    <span className="font-medium text-neutral-900">Isolated private subnets</span>
-                  </div>
-                </div>
-              </article>
-            </NotrixReveal>
-
-            {/* Step 02 */}
-            <NotrixReveal delay={0.06}>
-              <article className="flex h-full flex-col justify-between rounded-2xl border border-neutral-200 bg-white p-6">
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-secondary-700">
-                      Step 02
-                    </span>
-                    <KeyRound className="size-4 text-neutral-400" aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-3 text-lg font-semibold text-primary-950">
-                    Sync tools with permissions
-                  </h3>
-                  <p className="mt-2 text-sm leading-6 text-neutral-600">
-                    Source access rules are captured at ingestion and enforced on every retrieval.
-                  </p>
-                </div>
-                <div className="mt-6 space-y-2 rounded-xl border border-neutral-200 bg-neutral-50 p-3.5 text-xs">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="truncate font-mono text-[11px] text-neutral-700">#sales · Slack</span>
-                    <span className="shrink-0 rounded border border-secondary-200 bg-secondary-50 px-1.5 py-0.5 font-mono text-[10px] font-medium text-secondary-800">
-                      Shared
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="truncate font-mono text-[11px] text-neutral-700">Q4 Pricing Memo.pdf</span>
-                    <span className="shrink-0 rounded border border-neutral-200 bg-white px-1.5 py-0.5 font-mono text-[10px] font-medium text-neutral-700">
-                      Team
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="truncate font-mono text-[11px] text-neutral-700">Board Deck 2026</span>
-                    <span className="shrink-0 rounded border border-amber-200 bg-amber-50 px-1.5 py-0.5 font-mono text-[10px] font-medium text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300">
-                      Owner-only
-                    </span>
-                  </div>
-                </div>
-              </article>
-            </NotrixReveal>
-
-            {/* Step 03 */}
-            <NotrixReveal delay={0.1}>
-              <article className="flex h-full flex-col justify-between rounded-2xl border border-neutral-200 bg-white p-6">
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-secondary-700">
-                      Step 03
-                    </span>
-                    <FileCheck2 className="size-4 text-neutral-400" aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-3 text-lg font-semibold text-primary-950">
-                    Ask &amp; verify every citation
-                  </h3>
-                  <p className="mt-2 text-sm leading-6 text-neutral-600">
-                    Get a direct answer in Slack, the web app, or MCP — linked to the exact source passage.
-                  </p>
-                </div>
-                <div className="mt-6 space-y-2 rounded-xl border border-neutral-200 bg-neutral-50 p-3.5 text-xs">
-                  <p className="font-medium text-neutral-500">“Acme renewal floor price?”</p>
-                  <p className="font-semibold text-primary-950">
-                    $82,000 ACV, priority support included
-                  </p>
-                  <p className="inline-flex rounded border border-secondary-200 bg-secondary-50 px-2 py-0.5 font-mono text-[10.5px] font-medium text-secondary-800">
-                    [1] Signed Agreement · Sec 4
-                  </p>
-                </div>
-              </article>
-            </NotrixReveal>
-          </div>
-        </NotrixReveal>
-      </section>
 
       <section className="border-y border-neutral-200 bg-neutral-50/85 px-5 py-16 sm:px-6 sm:py-20">
         <NotrixReveal className="mx-auto max-w-6xl">
@@ -351,29 +258,29 @@ export function NotrixHomeSections() {
             </Link>
           </div>
 
-          <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {integrations.map((integration, index) => (
               <NotrixReveal key={integration.name} delay={index * 0.04} y={8}>
-              <article className="flex h-full min-w-0 items-center gap-2.5 rounded-xl border border-neutral-200/90 bg-white p-3 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-colors duration-150 hover:border-neutral-300 hover:bg-neutral-50/70">
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-neutral-50 ring-1 ring-neutral-200/80">
-                  {integration.icon}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <h3 className="truncate text-sm font-semibold text-primary-950">
-                    {integration.name}
-                  </h3>
-                  <p className="mt-0.5 truncate text-xs text-neutral-500">
-                    {integration.purpose}
-                  </p>
-                </div>
-              </article>
+                <article className="flex h-full min-w-0 items-center gap-2.5 rounded-xl border border-neutral-200/90 bg-white p-3 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-colors duration-150 hover:border-neutral-300 hover:bg-neutral-50/70">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-neutral-50 ring-1 ring-neutral-200/80">
+                    {integration.icon}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <h3 className="truncate text-sm font-semibold text-primary-950">
+                      {integration.name}
+                    </h3>
+                    <p className="mt-0.5 truncate text-xs text-neutral-500">
+                      {integration.purpose}
+                    </p>
+                  </div>
+                </article>
               </NotrixReveal>
             ))}
           </div>
           <div className="mt-5 inline-flex max-w-full items-center gap-2.5 rounded-xl border border-neutral-200 bg-white px-4 py-2.5 text-xs text-neutral-600 shadow-[0_1px_2px_rgba(15,23,42,0.03)] sm:text-sm">
             <span className="size-1.5 shrink-0 rounded-full bg-secondary-600" aria-hidden="true" />
             <span>
-              Also supports PDF (up to 100 MB), Word, PowerPoint, Excel &amp; Markdown uploads — plus read-only MCP for Claude Desktop, Cursor, and internal AI agents.
+              Also supports PDF (up to 100 MB), Word, PowerPoint, Excel &amp; Markdown uploads — plus read-only MCP for Claude Desktop, Cursor, and Codex.
             </span>
           </div>
         </NotrixReveal>
@@ -470,7 +377,7 @@ export function NotrixHomeSections() {
                 <h3 className="font-semibold">What Notrix can see</h3>
                 <ul className="mt-4 space-y-3 text-sm leading-6 text-neutral-200">
                   <li>
-                    The status of the one stack you installed, through a
+                    The status of the installation stack you deployed, through a
                     read-only role you create and can remove at any time.
                   </li>
                   <li>
@@ -502,22 +409,22 @@ export function NotrixHomeSections() {
             A few things you might be wondering.
           </h2>
           <div className="mt-10 rounded-2xl border border-neutral-200/90 bg-white px-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:px-8">
-          <Accordion type="single" collapsible>
-            {faqs.map(([question, answer], index) => (
-              <AccordionItem
-                key={question}
-                value={`faq-${index}`}
-                className="border-neutral-200"
-              >
-                <AccordionTrigger className="min-h-16 text-left text-base font-semibold text-primary-950 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-500 focus-visible:ring-offset-2">
-                  {question}
-                </AccordionTrigger>
-                <AccordionContent className="max-w-2xl pb-5 text-sm leading-6 text-neutral-600">
-                  {answer}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+            <Accordion type="single" collapsible>
+              {faqs.map(([question, answer], index) => (
+                <AccordionItem
+                  key={question}
+                  value={`faq-${index}`}
+                  className="border-neutral-200"
+                >
+                  <AccordionTrigger className="min-h-16 text-left text-base font-semibold text-primary-950 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-500 focus-visible:ring-offset-2">
+                    {question}
+                  </AccordionTrigger>
+                  <AccordionContent className="max-w-2xl pb-5 text-sm leading-6 text-neutral-600">
+                    {answer}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
           </div>
         </NotrixReveal>
       </section>

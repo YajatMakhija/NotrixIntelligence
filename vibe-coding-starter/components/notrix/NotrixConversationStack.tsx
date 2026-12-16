@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { ExternalLink, FileText } from 'lucide-react';
+import { ExternalLink, FileText, ShieldCheck, Terminal } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import type { Variants } from 'framer-motion';
 
@@ -34,6 +34,34 @@ const cardVariants: Variants = {
     transition: { duration: 0.3, ease: 'easeIn' },
   },
 };
+
+function QuestionMarkIcon({ kind }: { kind: 'slack' | 'mcp' | 'workspace' }) {
+  if (kind === 'slack') {
+    return (
+      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-neutral-200 bg-neutral-50">
+        <Image
+          src="/static/images/integrations/slack.svg"
+          alt=""
+          width={20}
+          height={20}
+          className="size-5"
+        />
+      </span>
+    );
+  }
+  if (kind === 'mcp') {
+    return (
+      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-neutral-200 bg-neutral-50 text-secondary-700">
+        <Terminal className="size-4" aria-hidden="true" />
+      </span>
+    );
+  }
+  return (
+    <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-neutral-200 bg-neutral-50 text-secondary-700">
+      <ShieldCheck className="size-4" aria-hidden="true" />
+    </span>
+  );
+}
 
 export function NotrixConversationStack({
   embedded = false,
@@ -73,7 +101,7 @@ export function NotrixConversationStack({
   return (
     <section
       id="activity"
-      aria-label="Illustrative Notrix conversation"
+      aria-label="Notrix cited answer flow"
       className={
         embedded
           ? 'relative z-10 mx-auto size-full'
@@ -101,13 +129,7 @@ export function NotrixConversationStack({
               style={cardStyle(0)}
             >
               <div className="flex items-start gap-3">
-                <Image
-                  src={example.question.avatar}
-                  alt=""
-                  width={36}
-                  height={36}
-                  className="size-9 shrink-0 rounded-full object-cover"
-                />
+                <QuestionMarkIcon kind={example.question.kind} />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline gap-2">
                     <h2 className="text-sm font-semibold text-neutral-900">
@@ -183,10 +205,6 @@ export function NotrixConversationStack({
             </motion.article>
           </motion.div>
         </AnimatePresence>
-
-        <p className="mt-4 text-center text-xs font-medium leading-[1.125rem] text-neutral-500">
-          Illustrative product conversation.
-        </p>
       </div>
     </section>
   );

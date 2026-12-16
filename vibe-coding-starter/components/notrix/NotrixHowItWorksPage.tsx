@@ -21,41 +21,38 @@ import {
   notrixWashClass,
 } from '@/components/notrix/NotrixTheme';
 
-// Every claim here maps to the companybrain phase-2 workflows, described at outcome level (no internal services: IP).
-// The example company and figures are illustrative, matching the Acme records used on the home page.
-
-const exampleQuestion = 'What price did we agree with Acme for the annual plan?';
+// Outcome-level walkthrough of Notrix's single-tenant AWS VPC request lifecycle.
 
 const steps = [
   {
     title: 'Connect the sources you choose',
-    body: 'An administrator picks the Slack channels and folders Notrix may read. Nothing else is touched.',
-    example: ['#deals channel selected', 'Drive folder "Acme" selected', '3 documents found'],
+    body: 'An administrator picks the Slack channels, folders, and tools Notrix may read. Nothing else is touched.',
+    example: ['Read-only connector credentials', 'Stored in your AWS Secrets Manager', 'Explicit channel & folder scope'],
   },
   {
     title: 'Index inside your AWS account',
     body: 'Notrix reads each file and builds a private, encrypted search index in your account. Each source’s permissions travel with it.',
-    example: ['Original proposal · $74,000', 'Pricing discussion · $84,000', 'Approved agreement · $82,000'],
+    example: ['Private RDS PostgreSQL + pgvector', 'Encrypted with your AWS KMS key', 'Source ACLs preserved per chunk'],
   },
   {
     title: 'Ask where you already work',
-    body: 'Someone asks in Slack or on the web. Notrix checks who is asking before it searches.',
-    example: [`“${exampleQuestion}”`],
+    body: 'Someone asks in Slack, the web app, or an MCP client. Notrix verifies their identity before searching.',
+    example: ['60-second RS256 KMS-signed grant', 'Caller role & reader list verified'],
   },
   {
     title: 'Find the best evidence',
     body: 'Notrix looks across documents, conversations and approved memory at once, and ranks what best supports an answer.',
-    example: ['8 passages kept', 'Approved agreement ranked first', '1 approved memory matched'],
+    example: ['Hybrid vector + keyword ranking', 'Approved memories prioritized over drafts', 'Unauthorized sources excluded first'],
   },
   {
     title: 'Check the evidence, or refuse',
     body: 'If nothing usable is found, Notrix says so instead of guessing. Before answering it rechecks that each source still exists, is not suspended and is still allowed.',
-    example: ['Sources still available', 'Citations numbered and in range'],
+    example: ['Sources re-verified before output', 'Refuses when evidence is missing'],
   },
   {
     title: 'Answer with sources and a receipt',
     body: 'The answer cites the passages it used. A receipt records which evidence and model produced it, so anyone can trace it later.',
-    example: ['“$82,000 per year, priority support excluded [1].”', '[1] Approved agreement, March 12'],
+    example: ['Verbatim quote + direct source link', 'Traceable model & evidence receipt'],
   },
 ] as const;
 
@@ -101,43 +98,46 @@ export function NotrixHowItWorksPage() {
                 Book a demo
                 <ArrowRight className="size-4" aria-hidden="true" />
               </NotrixDemoTrigger>
-              <Link href="#example" className={notrixSecondaryCtaClass}>
-                Walk through the example
+              <Link href="#lifecycle" className={notrixSecondaryCtaClass}>
+                See the 6-stage lifecycle
               </Link>
             </div>
           </div>
 
           <NotrixGlassFrame className="mx-auto w-full max-w-[560px] lg:mx-0 lg:ml-auto">
-            <div className="space-y-4 p-5 sm:p-8">
-              <p className="text-xs font-medium text-neutral-500">#deals · Illustrative example</p>
-              <div className="rounded-xl bg-white/90 p-4 text-sm text-primary-950 shadow-sm ring-1 ring-neutral-200">
-                {exampleQuestion}
-              </div>
-              <div className="rounded-xl bg-white/90 p-4 text-sm leading-6 text-primary-950 shadow-sm ring-1 ring-secondary-200">
-                <p className="text-xs font-semibold text-secondary-700">Notrix</p>
-                <p className="mt-1">
-                  $82,000 per year, with priority support excluded.{' '}
-                  <span className="font-semibold text-secondary-700">[1]</span>
-                </p>
-                <p className="mt-3 border-t border-neutral-100 pt-3 text-xs text-neutral-500">
-                  [1] Acme approved agreement · March 12
-                </p>
-              </div>
-              <p className="rounded-xl bg-white/85 p-3 text-xs leading-5 text-neutral-600 ring-1 ring-neutral-200">
-                The $74,000 proposal and $84,000 discussion were found too, but
-                the signed agreement is newer and approved.
+            <div className="space-y-3 p-5 sm:p-7">
+              <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-neutral-500">
+                Single-tenant AWS VPC · Request path
               </p>
+              <div className="rounded-xl bg-white/90 p-4 text-sm text-primary-950 shadow-sm ring-1 ring-neutral-200">
+                <p className="font-mono text-[11px] font-semibold text-secondary-700">01 · Authenticate</p>
+                <p className="mt-1 text-xs leading-5 text-neutral-600">
+                  Control plane mints a 60-second RS256 signed grant scoped to the caller’s verified workspace role.
+                </p>
+              </div>
+              <div className="rounded-xl bg-white/90 p-4 text-sm text-primary-950 shadow-sm ring-1 ring-secondary-200">
+                <p className="font-mono text-[11px] font-semibold text-secondary-700">02 · Retrieve &amp; verify inside VPC</p>
+                <p className="mt-1 text-xs leading-5 text-neutral-600">
+                  Hybrid pgvector + keyword search runs across your KMS-encrypted RDS store, filtering by source ACLs and approved memory status.
+                </p>
+              </div>
+              <div className="rounded-xl bg-white/85 p-3.5 text-xs leading-5 text-neutral-600 ring-1 ring-neutral-200">
+                <p className="font-mono text-[11px] font-semibold text-primary-950">03 · Cite or refuse</p>
+                <p className="mt-1">
+                  Returns exact source quotes and a traceable receipt via Web, Slack, or read-only MCP — or refuses when no grounded evidence exists.
+                </p>
+              </div>
             </div>
           </NotrixGlassFrame>
         </div>
       </section>
 
-      <section id="example" className={`scroll-mt-24 px-5 py-20 sm:px-6 sm:py-24 ${notrixWashClass}`}>
+      <section id="lifecycle" className={`scroll-mt-24 px-5 py-20 sm:px-6 sm:py-24 ${notrixWashClass}`}>
         <div className="mx-auto max-w-6xl">
           <SectionHeading
-            eyebrow="The example, step by step"
-            title="From scattered files to one cited answer."
-            body="Here is what happens between connecting Acme’s deal files and answering the renewal question."
+            eyebrow="Step by step"
+            title="From connected sources to a cited answer."
+            body="Every stage of ingestion, permission enforcement, retrieval, and citation runs inside your own AWS account."
           />
           <ol className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {steps.map((step, index) => (

@@ -434,19 +434,19 @@ function DocsBuildingBlocks() {
             />
             <div className="relative flex w-full max-w-[230px] flex-col items-center gap-2">
               <span className="rounded-lg border border-white/10 bg-[#141923]/90 px-3 py-1 text-[11px] text-slate-400 line-through">
-                #sales · $84k draft
+                Superseded revision
               </span>
               <div className="flex w-full items-center justify-between gap-2 rounded-lg border border-blue-400/30 bg-[#0d1322]/95 px-3 py-2 shadow-lg">
                 <span className="flex items-center gap-1.5 text-xs font-medium text-white">
                   <Check className="size-3.5 text-blue-400" aria-hidden="true" />
-                  $82,000 ACV
+                  Approved memory
                 </span>
                 <span className="rounded bg-blue-500/25 px-1.5 py-0.5 font-mono text-[10px] font-medium text-blue-200">
-                  Updates
+                  Versioned
                 </span>
               </div>
               <span className="rounded-lg border border-white/10 bg-[#141923]/90 px-3 py-1 font-mono text-[10.5px] text-slate-300">
-                + Cited to Agreement
+                + Linked to source
               </span>
             </div>
           </div>
@@ -472,19 +472,19 @@ function DocsBuildingBlocks() {
             <div className="relative w-full max-w-[236px] space-y-2">
               <div className="flex items-center gap-2 rounded-lg border border-white/15 bg-[#0d1322]/95 px-3 py-1.5 text-[11px] text-slate-200 shadow-md">
                 <Search className="size-3 text-blue-300" aria-hidden="true" />
-                <span className="truncate">Northstar renewal terms</span>
+                <span className="truncate">Hybrid pgvector + BM25</span>
               </div>
               <div className="flex items-center justify-between gap-2 rounded-lg border border-white/10 bg-[#141923]/95 px-3 py-2">
                 <div className="min-w-0">
                   <p className="truncate text-xs font-medium text-white">
-                    Section 8 · Agreement
+                    ACL-verified passage
                   </p>
                   <p className="truncate text-[10.5px] text-slate-400">
-                    Google Drive · Verified
+                    Exact quote · Source link
                   </p>
                 </div>
                 <span className="shrink-0 rounded bg-blue-600 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-white">
-                  0.94
+                  Cited
                 </span>
               </div>
             </div>
@@ -545,11 +545,11 @@ function DocsBuildingBlocks() {
                 <span>KMS-CMK</span>
               </div>
               <div className="flex items-center justify-between rounded bg-white/[0.06] px-2 py-1 text-[11px] text-slate-200">
-                <span>#sales scope</span>
+                <span>Shared channels</span>
                 <span className="font-mono text-[10px] text-blue-300">Shared</span>
               </div>
               <div className="flex items-center justify-between rounded bg-white/[0.06] px-2 py-1 text-[11px] text-slate-200">
-                <span>Board Deck</span>
+                <span>Restricted docs</span>
                 <span className="font-mono text-[10px] text-amber-300">Owner-only</span>
               </div>
             </div>

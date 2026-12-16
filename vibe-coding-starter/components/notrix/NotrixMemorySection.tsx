@@ -3,52 +3,51 @@ import Link from 'next/link';
 
 import { notrixWashClass } from '@/components/notrix/NotrixTheme';
 
-// Illustrative: the same Acme records used elsewhere on the page.
 const rawFacts = [
-  ['#sales', 'Acme wants priority support'],
-  ['Proposal', '$74,000 per year'],
-  ['#sales', 'Let’s go to $84k with support'],
-  ['Agreement', '$82,000, support included'],
-  ['#ops', 'Maya owns Acme renewals'],
+  ['Slack', 'Selected public channels & threads'],
+  ['Drive', 'Docs, Sheets, Slides & PDFs'],
+  ['Notion', 'Shared wiki pages & databases'],
+  ['Issues', 'Jira, Linear & GitHub discussions'],
+  ['CRM', 'HubSpot, Salesforce & Zendesk records'],
 ] as const;
 
 const pipelineSteps = [
   {
-    title: 'Entity linking',
-    detail: '5 signals matched across Slack & Drive → Acme Corp',
+    title: 'Entity & topic linking',
+    detail: 'Connects related passages across chat, docs, tickets, and CRM records',
     dot: 'bg-blue-400',
   },
   {
-    title: 'Conflict resolution',
-    detail: 'Signed agreement ($82k) supersedes #sales ($84k) & proposal ($74k)',
+    title: 'Conflict & staleness detection',
+    detail: 'Flags contradictions and notifies owners when an underlying source changes',
     dot: 'bg-emerald-400',
   },
   {
     title: 'Evidence & owner gate',
-    detail: 'Exact verbatim quote verified · Routed to Maya',
+    detail: 'Every proposed memory carries its verbatim quote and waits for human approval',
     dot: 'bg-blue-400',
   },
 ] as const;
 
 const memories = [
   {
-    kind: 'Decision',
-    statement: 'Acme’s annual plan is $82,000, priority support included',
-    evidence: 'Agreement, March 10 · Approved by Maya',
+    kind: 'Approved fact',
+    statement: 'Verified operational knowledge with exact source quote',
+    evidence: 'Stored in customer RDS + pgvector · KMS encrypted',
     badge: 'border border-secondary-200 bg-secondary-50 text-secondary-800',
     superseded: false,
   },
   {
-    kind: 'Owner',
-    statement: 'Maya owns the Acme renewal',
-    evidence: '#ops thread · Approved',
+    kind: 'Decision',
+    statement: 'Recorded team decision with owner, date, and rationale',
+    evidence: 'Reviewed & approved before agents rely on it',
     badge: 'border border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300',
     superseded: false,
   },
   {
     kind: 'Superseded',
-    statement: 'The $84,000 suggestion',
-    evidence: 'Replaced by the signed agreement',
+    statement: 'Prior revision preserved in append-only audit history',
+    evidence: 'Retired when a newer approved record takes precedence',
     badge: 'border border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300',
     superseded: true,
   },
