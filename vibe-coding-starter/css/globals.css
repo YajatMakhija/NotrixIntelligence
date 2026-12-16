@@ -60,9 +60,7 @@
   h4,
   h5,
   h6 {
-    @apply font-semibold font-display;
-    /* Plus Jakarta Sans has narrow word gaps at bold display sizes. */
-    word-spacing: 0.04em;
+    @apply font-sans font-semibold tracking-[-0.015em];
   }
 }
 

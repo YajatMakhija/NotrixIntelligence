@@ -1,4 +1,4 @@
-import { Inter, Newsreader, Plus_Jakarta_Sans } from 'next/font/google';
+import { Inter, Newsreader } from 'next/font/google';
 import { siteConfig } from '@/data/config/site.settings';
 import { ThemeProviders } from './theme-providers';
 import { Metadata } from 'next';
@@ -9,13 +9,7 @@ import '@/css/globals.css';
 import { SearchProvider } from '@/components/shared/SearchProvider';
 import { AnalyticsWrapper } from '@/components/shared/Analytics';
 
-// Headings: Plus Jakarta Sans; body text: Inter. Used across notrix.si and docs.notrix.si.
-const displayFont = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-space-display',
-});
-
+// Editorial display headings: Newsreader; UI & body text: Inter. Used across notrix.si and docs.notrix.si.
 const serifFont = Newsreader({
   subsets: ['latin'],
   style: ['normal', 'italic'],
@@ -84,7 +78,7 @@ export default function RootLayout({
   return (
     <html
       lang={siteConfig.language}
-      className={`${baseFont.variable} ${displayFont.variable} ${serifFont.variable} scroll-smooth`}
+      className={`${baseFont.variable} ${serifFont.variable} scroll-smooth`}
       suppressHydrationWarning
     >
       <head>

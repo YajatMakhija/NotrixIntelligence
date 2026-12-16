@@ -39,61 +39,61 @@ import { NotrixReveal } from '@/components/notrix/NotrixReveal';
 const faqs = [
   [
     'How do we get started?',
-    'Create an account at app.notrix.si with Google or your work email. Your administrator then installs Notrix in your AWS account from the dashboard and connects Slack. Want a guided start? Book a short call and we agree one team, one set of questions and a success measure up front.',
+    'Create a workspace at app.notrix.si with Google or your work email, deploy Notrix into your AWS account from the guided dashboard, and connect Slack or Google Drive. Prefer a guided rollout? Book a short call and we will set up your first team and test questions together.',
   ],
   [
-    'Which sources can we connect?',
-    'Slack, Google Drive, Notion, Confluence, Jira, GitHub, Linear, HubSpot, Salesforce, Zendesk, Outlook, and Microsoft Teams, plus PDF, Office, and Markdown file uploads. Your AI agents can also use Notrix memory through read-only MCP.',
+    'Which tools can we connect?',
+    'Slack, Google Drive, Notion, Confluence, Jira, GitHub, Linear, HubSpot, Salesforce, Zendesk, Outlook, and Microsoft Teams, plus PDF (up to 100 MB), Word, PowerPoint, Excel, and Markdown uploads. Claude Desktop, Cursor, and Codex can also query approved memory over read-only MCP.',
   ],
   [
-    'Where is our knowledge stored?',
-    'In your own AWS account, in the region you choose. Your files, search index and memory are private and encrypted with a key you own. Notrix keeps only sign-in, workspace and installation status records.',
+    'Where is our company data stored?',
+    'Inside your own AWS account, in the region you pick. Your files, search index, memories, and connector tokens are private and encrypted with your own key. Notrix only stores sign-in details and workspace installation status.',
   ],
   [
-    'Who can access our information?',
-    'Source permissions are captured during ingestion and travel with the content. Retrieval is scoped to the asking user’s access, with role controls and audit logs for retrievals and agent runs.',
+    'Who can see what when they ask a question?',
+    'Notrix imports each folder, channel, and repository’s access rules when indexing. Every search on the web, in Slack, or through MCP is filtered to what the asking user already has permission to view.',
   ],
   [
-    'Which AI providers are involved?',
-    'By default, Amazon Bedrock inside your own AWS account, so nothing extra to sign up for. You can switch to your own Anthropic or OpenAI key at any time. Calls are made from your AWS account and billed to you. Your content is never sent to Notrix for processing.',
+    'Which AI models can we use?',
+    'By default, Notrix calls Amazon Bedrock inside your own AWS account so there is nothing extra to set up. You can also connect your own Anthropic or OpenAI API key anytime. Your data is never sent through Notrix to an AI model.',
   ],
   [
-    'Can we disconnect and delete our data?',
-    'Yes. Deleting a source removes its stored files and search data. Disconnecting Slack removes the indexed Slack data and the bot token from your account. Because everything runs in your AWS account, you can also delete the whole installation yourself.',
+    'Can we disconnect sources or delete everything?',
+    'Yes. Disconnecting a tool removes its stored files, search chunks, and credentials from your AWS account. Because the whole environment runs inside your AWS account, you can also delete the entire installation anytime.',
   ],
 ] as const;
 
-// Outcome-level description of the customer installation. Keep service names and internals out (IP).
+// Plain-English breakdown of the AWS installation vs. Notrix's minimal control plane.
 const awsResources = [
   [
     Database,
-    'Private knowledge store',
-    'Your search index and memory, with no public access.',
+    'Private database & index',
+    'Stores your search index and company memory with no public internet exposure.',
   ],
   [
     HardDrive,
-    'Encrypted file storage',
-    'Encrypted with a key that lives in your account.',
+    'Your own encryption key',
+    'Files and records are encrypted with a key created and controlled in your AWS account.',
   ],
   [
     Cpu,
-    'Your choice of AI',
-    'Amazon Bedrock in your account by default, or your own Anthropic or OpenAI key.',
+    'Your choice of AI models',
+    'Uses Amazon Bedrock inside your account by default, or your own Anthropic or OpenAI API key.',
   ],
   [
     Server,
-    'Protected application',
-    'Runs privately in your account, behind a web firewall.',
+    'Protected private app',
+    'Runs behind a web firewall in your own VPC so traffic stays locked down.',
   ],
   [
     Workflow,
-    'Reliable background work',
-    'Failed work is retried automatically and never silently lost.',
+    'Resilient sync workers',
+    'Syncs updates in the background and retries automatically if a source API blips.',
   ],
   [
     KeyRound,
-    'Your secrets',
-    'Connection tokens are kept in your account, never at Notrix.',
+    'Secrets never leave AWS',
+    'Slack, Drive, and connector tokens live in your AWS Secrets Manager, never on Notrix servers.',
   ],
 ] as const;
 
@@ -226,10 +226,6 @@ export function NotrixHomeSections() {
   return (
     <>
       <NotrixReveal>
-        <NotrixByocSection />
-      </NotrixReveal>
-
-      <NotrixReveal>
         <NotrixCapabilitiesSection />
       </NotrixReveal>
 
@@ -241,12 +237,13 @@ export function NotrixHomeSections() {
         <NotrixReveal className="mx-auto max-w-6xl">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
-              <h2 className="text-balance text-3xl font-semibold tracking-[-0.015em] text-primary-950 sm:text-5xl">
-                Start where your team already works.
+              <h2 className="font-serif text-balance text-3xl font-normal leading-[1.08] tracking-[-0.02em] text-primary-950 sm:text-5xl">
+                Connect the tools your team already uses.
               </h2>
               <p className="mt-5 text-base leading-7 text-neutral-600 sm:text-lg">
-                First-party connectors bring company context into one
-                permission-aware knowledge layer.
+                No migrating docs or changing how people work. Connect 12
+                workplace tools, upload files directly, and let AI agents read
+                approved memory through MCP.
               </p>
             </div>
             <Link
@@ -280,11 +277,15 @@ export function NotrixHomeSections() {
           <div className="mt-5 inline-flex max-w-full items-center gap-2.5 rounded-xl border border-neutral-200 bg-white px-4 py-2.5 text-xs text-neutral-600 shadow-[0_1px_2px_rgba(15,23,42,0.03)] sm:text-sm">
             <span className="size-1.5 shrink-0 rounded-full bg-secondary-600" aria-hidden="true" />
             <span>
-              Also supports PDF (up to 100 MB), Word, PowerPoint, Excel &amp; Markdown uploads — plus read-only MCP for Claude Desktop, Cursor, and Codex.
+              Also supports PDF (up to 100 MB), Word, PowerPoint, Excel, and Markdown uploads, plus read-only MCP for Claude Desktop, Cursor, and Codex.
             </span>
           </div>
         </NotrixReveal>
       </section>
+
+      <NotrixReveal>
+        <NotrixByocSection />
+      </NotrixReveal>
 
       <section
         id="aws"
@@ -293,15 +294,15 @@ export function NotrixHomeSections() {
         <NotrixReveal className="mx-auto max-w-6xl">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-secondary-700">
-              Runs in your AWS account
+              Under the hood
             </p>
-            <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.015em] text-primary-950 sm:text-5xl">
-              Your knowledge never leaves your cloud.
+            <h2 className="mt-4 font-serif text-balance text-3xl font-normal leading-[1.08] tracking-[-0.02em] text-primary-950 sm:text-5xl">
+              Exactly what runs in your AWS account, and what Notrix sees.
             </h2>
             <p className="mt-5 text-base leading-7 text-neutral-600 sm:text-lg">
-              Notrix installs a private knowledge application inside your own
-              AWS account in a few clicks. Your documents, search index and
-              memory stay there. Notrix only runs sign-in and setup.
+              No black boxes. Here is the exact split between the private
+              environment you own and the lightweight sign-in service Notrix
+              operates.
             </p>
           </div>
 
@@ -313,10 +314,10 @@ export function NotrixHomeSections() {
                 </span>
                 <div>
                   <h3 className="font-semibold text-primary-950">
-                    Your AWS account
+                    What runs in your AWS account
                   </h3>
                   <p className="text-xs text-neutral-500">
-                    You own it, you can inspect it, you can delete it.
+                    You own every resource, can audit it, and can delete it anytime.
                   </p>
                 </div>
               </div>
@@ -353,14 +354,14 @@ export function NotrixHomeSections() {
                     <ShieldCheck className="size-5" aria-hidden="true" />
                   </span>
                   <h3 className="font-semibold text-primary-950">
-                    Notrix account
+                    What Notrix handles
                   </h3>
                 </div>
                 <ul className="mt-5 space-y-3 text-sm text-neutral-600">
                   {[
-                    'Sign-in and your workspace record',
-                    'Setup steps and installation status',
-                    'Short-lived, signed access to your installation',
+                    'Sign-in and workspace login',
+                    'Guided installation and health checks',
+                    'Short-lived signed access grants (60 seconds)',
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-3">
                       <Check
@@ -374,19 +375,19 @@ export function NotrixHomeSections() {
               </article>
 
               <article className="flex-1 rounded-3xl notrix-light bg-[linear-gradient(135deg,#172554,#1E3A8A_55%,#2563EB)] p-5 text-white sm:p-7">
-                <h3 className="font-semibold">What Notrix can see</h3>
+                <h3 className="font-semibold">What Notrix can and cannot see</h3>
                 <ul className="mt-4 space-y-3 text-sm leading-6 text-neutral-200">
                   <li>
-                    The status of the installation stack you deployed, through a
-                    read-only role you create and can remove at any time.
+                    We only see installation health through a read-only role you
+                    can revoke at any time.
                   </li>
                   <li>
-                    Every request into your installation carries a signed
-                    grant that expires after 60 seconds.
+                    Every request from the dashboard uses a signed grant that
+                    expires after 60 seconds.
                   </li>
                   <li>
-                    Slack events pass briefly through Notrix on their way to
-                    your account. They are not stored there.
+                    We never store your documents, Slack messages, prompts, or
+                    answers.
                   </li>
                 </ul>
               </article>
@@ -405,8 +406,8 @@ export function NotrixHomeSections() {
 
       <section className="border-y border-neutral-200 bg-neutral-50/85 px-5 py-16 sm:px-6 sm:py-20">
         <NotrixReveal className="mx-auto max-w-3xl">
-          <h2 className="text-balance text-center text-3xl font-semibold tracking-[-0.015em] text-primary-950 sm:text-5xl">
-            A few things you might be wondering.
+          <h2 className="font-serif text-balance text-center text-3xl font-normal leading-[1.08] tracking-[-0.02em] text-primary-950 sm:text-5xl">
+            Questions teams ask before getting started.
           </h2>
           <div className="mt-10 rounded-2xl border border-neutral-200/90 bg-white px-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:px-8">
             <Accordion type="single" collapsible>

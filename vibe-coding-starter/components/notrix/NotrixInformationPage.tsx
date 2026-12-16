@@ -47,7 +47,7 @@ export function NotrixInformationPage({
         <div className="relative z-10 mx-auto max-w-4xl px-5 pb-24 pt-14 sm:px-6 sm:pb-28 sm:pt-20">
           <div className="max-w-xl">
             <p className={notrixEyebrowClass}>{eyebrow}</p>
-            <h1 className="mt-5 text-balance text-4xl font-semibold leading-[1.08] tracking-[-0.02em] text-neutral-950 sm:text-5xl">
+            <h1 className="mt-5 font-serif text-balance text-4xl font-normal leading-[1.06] tracking-[-0.02em] text-neutral-950 sm:text-[52px]">
               {title}
             </h1>
             <p className="mt-5 text-base leading-7 text-neutral-700 sm:text-lg">

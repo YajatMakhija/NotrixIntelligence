@@ -75,9 +75,9 @@ export function NotrixPricingPage() {
             <span className="size-1.5 rounded-full bg-secondary-500" aria-hidden="true" />
             <span>Transparent BYOC pricing</span>
           </p>
-          <h1 className="mt-5 text-balance text-4xl font-semibold leading-[1.08] tracking-[-0.025em] text-neutral-950 sm:text-5xl">
+          <h1 className="mt-5 font-serif text-balance text-4xl font-normal leading-[1.06] tracking-[-0.02em] text-neutral-950 sm:text-[54px]">
             One plan.
-            <span className="text-secondary-700"> Your cloud, your bill.</span>
+            <span className="italic text-secondary-700"> Your cloud, your bill.</span>
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-neutral-600 sm:text-lg">
             $200 a month for the Notrix software. You pay for your own AWS and your own AI model directly, to AWS and your model provider. Notrix adds no markup.
@@ -204,7 +204,7 @@ export function NotrixPricingPage() {
         <div className="mx-auto max-w-5xl">
           <div className="max-w-2xl">
             <p className={notrixEyebrowClass}>Paid directly by you</p>
-            <h2 className="mt-3 text-balance text-3xl font-semibold tracking-[-0.015em] text-primary-950 sm:text-4xl">
+            <h2 className="mt-3 font-serif text-balance text-3xl font-normal leading-[1.08] tracking-[-0.02em] text-primary-950 sm:text-4xl">
               Your AWS account and your AI provider. Zero markup.
             </h2>
             <p className="mt-4 text-base leading-7 text-neutral-600 sm:text-lg">
@@ -239,7 +239,7 @@ export function NotrixPricingPage() {
       {/* Interactive FAQ Accordion */}
       <section className="px-5 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-3xl">
-          <h2 className="text-balance text-center text-3xl font-semibold tracking-[-0.015em] text-primary-950 sm:text-4xl">
+          <h2 className="font-serif text-balance text-center text-3xl font-normal leading-[1.08] tracking-[-0.02em] text-primary-950 sm:text-4xl">
             Questions about pricing
           </h2>
           <div className="mt-10 rounded-2xl border border-neutral-200 bg-white px-5 sm:px-8">

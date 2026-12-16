@@ -19,20 +19,21 @@ import { notrixGlassInnerClass, notrixWashClass } from '@/components/notrix/Notr
 const securityFeatures = [
   {
     icon: Database,
-    title: 'Your data, your account',
+    title: 'Nothing stored on our servers',
     description:
-      'Documents, memories and indexes stay in your AWS environment.',
+      'Every file, search index, and memory lives in your AWS region under your own encryption key.',
   },
   {
     icon: UsersRound,
-    title: 'Permissions come first',
+    title: 'Existing permissions enforced',
     description:
-      'Answers respect each person’s access to the underlying sources.',
+      'People and AI agents only retrieve answers from channels and folders they already have access to.',
   },
   {
     icon: FileText,
-    title: 'Evidence behind answers',
-    description: 'Follow citations back to the documents that support them.',
+    title: 'Every answer is verifiable',
+    description:
+      'Click any citation to inspect the exact source passage instead of trusting an unverified AI summary.',
   },
 ] as const;
 
@@ -95,26 +96,26 @@ export function NotrixByocSection() {
         <header className="grid gap-5 lg:grid-cols-2 lg:items-end lg:gap-16">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-secondary-700">
-              Your cloud. Your control.
+              Built for strict security teams
             </p>
             <h2
               id="byoc-title"
-              className="mt-4 text-balance text-3xl font-semibold tracking-[-0.015em] text-primary-950 sm:text-5xl"
+              className="mt-4 font-serif text-balance text-3xl font-normal leading-[1.08] tracking-[-0.02em] text-primary-950 sm:text-5xl"
             >
-              Shared memory. On your terms.
+              Your data stays in your AWS account. Always.
             </h2>
           </div>
           <p className="max-w-xl text-pretty text-base leading-7 text-neutral-600 sm:text-lg">
-            Notrix installs in your own AWS account. Documents, memories and
-            search indexes stay in infrastructure you control. Notrix only
-            manages setup and health.
+            Most AI search tools ask you to upload every Slack message and
+            document to their cloud. Notrix flips that model: your files, search
+            index, memory, and AI calls stay inside your own AWS account.
           </p>
         </header>
 
         <div className={`mt-10 p-5 sm:p-7 lg:mt-12 ${notrixGlassInnerClass}`}>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h3 className="text-sm font-medium text-neutral-500">
-              How your deployment works
+              How your cloud and Notrix stay separate
             </h3>
             <span className="rounded-full border border-neutral-200 px-3 py-1 text-xs font-medium uppercase text-neutral-600">
               Bring your own cloud
@@ -127,7 +128,7 @@ export function NotrixByocSection() {
                 <NotrixMark />
                 <div>
                   <h4 className="font-semibold">Notrix</h4>
-                  <p className="mt-1 text-sm text-neutral-500">Control plane</p>
+                  <p className="mt-1 text-sm text-neutral-500">Setup &amp; health only</p>
                 </div>
               </div>
               <ul className="mt-5 space-y-5 border-t border-neutral-200 pt-5 text-sm leading-relaxed text-neutral-600">
@@ -136,14 +137,14 @@ export function NotrixByocSection() {
                     className="size-5 shrink-0 text-primary-950"
                     aria-hidden="true"
                   />
-                  Deployment management
+                  Guided setup &amp; updates
                 </li>
                 <li className="flex items-center gap-3">
                   <Activity
                     className="size-5 shrink-0 text-primary-950"
                     aria-hidden="true"
                   />
-                  Configuration &amp; health
+                  Uptime &amp; health checks
                   <span className="relative ml-auto flex size-2" aria-hidden="true">
                     <span className="absolute inset-0 rounded-full bg-emerald-500 opacity-60 motion-safe:animate-ping" />
                     <span className="relative size-2 rounded-full bg-emerald-500" />
@@ -154,7 +155,7 @@ export function NotrixByocSection() {
 
             <div className="flex flex-col items-center justify-center gap-2 py-5 text-neutral-400 lg:px-2 lg:py-0">
               <span className="text-xs font-medium text-neutral-500">
-                Management
+                Control only
               </span>
               <svg
                 className="hidden h-4 w-full lg:block"
@@ -192,7 +193,7 @@ export function NotrixByocSection() {
                   Your AWS account
                 </h4>
                 <span className="rounded-full border border-secondary-200 bg-white px-2 py-1 text-xs font-medium text-secondary-700">
-                  Your data boundary
+                  All company data stays here
                 </span>
               </div>
 
@@ -222,7 +223,7 @@ export function NotrixByocSection() {
                   <NotrixMark />
                   <h5 className="mt-3 text-base font-medium">Company memory</h5>
                   <p className="mt-1 text-sm leading-relaxed text-neutral-500">
-                    Documents · Memories · Indexes
+                    Docs, index &amp; approved facts
                   </p>
                 </div>
                 <DataConnector delay={0.9} />
@@ -235,10 +236,10 @@ export function NotrixByocSection() {
                     <KeyRound className="size-6" />
                   </div>
                   <h5 className="mt-3 text-base font-medium">
-                    Trusted answers
+                    Cited answers
                   </h5>
                   <p className="mt-1 text-sm leading-relaxed text-neutral-500">
-                    Permissions &amp; citations
+                    Filtered by user permissions
                   </p>
                 </div>
               </div>
@@ -252,7 +253,7 @@ export function NotrixByocSection() {
                 </span>
                 <p className="flex items-center gap-2 text-center text-xs leading-relaxed">
                   <LockKeyhole className="size-4 shrink-0" aria-hidden="true" />
-                  Knowledge stored in your account
+                  Files, indexes, and secrets stay encrypted inside your AWS account
                 </p>
                 <span
                   className="h-px flex-1 bg-neutral-200"

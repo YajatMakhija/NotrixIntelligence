@@ -29,7 +29,8 @@ module.exports = {
       },
       fontFamily: {
         sans: ['var(--font-space-default)', ...fontFamily.sans],
-        display: ['var(--font-space-display)', ...fontFamily.sans],
+        display: ['var(--font-space-default)', ...fontFamily.sans],
+        serif: ['var(--font-serif-display)', 'Georgia', ...fontFamily.serif],
         cursive: ['cursive'],
       },
       colors: {

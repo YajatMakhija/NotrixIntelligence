@@ -4,27 +4,27 @@ import Link from 'next/link';
 import { notrixWashClass } from '@/components/notrix/NotrixTheme';
 
 const rawFacts = [
-  ['Slack', 'Selected public channels & threads'],
+  ['Slack', 'Selected channels & team threads'],
   ['Drive', 'Docs, Sheets, Slides & PDFs'],
-  ['Notion', 'Shared wiki pages & databases'],
-  ['Issues', 'Jira, Linear & GitHub discussions'],
-  ['CRM', 'HubSpot, Salesforce & Zendesk records'],
+  ['Notion', 'Wikis, specs & runbooks'],
+  ['Tickets', 'Jira, Linear & GitHub issues'],
+  ['CRM', 'HubSpot, Salesforce & Zendesk'],
 ] as const;
 
 const pipelineSteps = [
   {
-    title: 'Entity & topic linking',
-    detail: 'Connects related passages across chat, docs, tickets, and CRM records',
+    title: 'Links related context',
+    detail: 'Connects updates about the same customer, project, or policy across tools',
     dot: 'bg-blue-400',
   },
   {
-    title: 'Conflict & staleness detection',
-    detail: 'Flags contradictions and notifies owners when an underlying source changes',
+    title: 'Catches contradictions',
+    detail: 'Spots when a new message or doc disagrees with an older record',
     dot: 'bg-emerald-400',
   },
   {
-    title: 'Evidence & owner gate',
-    detail: 'Every proposed memory carries its verbatim quote and waits for human approval',
+    title: 'Waits for an owner',
+    detail: 'Holds proposed updates with their exact quote until a human approves',
     dot: 'bg-blue-400',
   },
 ] as const;
@@ -32,32 +32,32 @@ const pipelineSteps = [
 const memories = [
   {
     kind: 'Approved fact',
-    statement: 'Verified operational knowledge with exact source quote',
-    evidence: 'Stored in customer RDS + pgvector · KMS encrypted',
+    statement: 'Official company knowledge with a direct source quote',
+    evidence: 'Ready for Slack, web search, and MCP agents',
     badge: 'border border-secondary-200 bg-secondary-50 text-secondary-800',
     superseded: false,
   },
   {
     kind: 'Decision',
-    statement: 'Recorded team decision with owner, date, and rationale',
-    evidence: 'Reviewed & approved before agents rely on it',
+    statement: 'Recorded team decision with owner, date, and reason',
+    evidence: 'Approved before teams or AI rely on it',
     badge: 'border border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300',
     superseded: false,
   },
   {
     kind: 'Superseded',
-    statement: 'Prior revision preserved in append-only audit history',
-    evidence: 'Retired when a newer approved record takes precedence',
+    statement: 'Older version kept in history for audits',
+    evidence: 'Marked outdated once a newer decision takes over',
     badge: 'border border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300',
     superseded: true,
   },
 ] as const;
 
 const points = [
-  [Network, 'Connects', 'Facts about the same customer, project or decision are linked, even across tools.'],
-  [GitMerge, 'Reconciles', 'When facts disagree, the newer approved record wins and the older one is marked superseded.'],
-  [BookCheck, 'Stays accountable', 'Every memory keeps its evidence, and an owner approves it before agents rely on it.'],
-  [History, 'Keeps history', 'Nothing is silently overwritten. You can see what changed, when and why.'],
+  [Network, 'Connects the dots', 'Updates about the same project, customer, or policy stay linked even when split across tools.'],
+  [GitMerge, 'Resolves conflicts', 'When two records disagree, the newer approved decision takes priority and the old one is marked outdated.'],
+  [BookCheck, 'Human in the loop', 'Nothing becomes official memory on its own. An owner reviews the quote before teams or AI rely on it.'],
+  [History, 'Complete history', 'Old context is never erased. You can always see what changed, when it changed, and why.'],
 ] as const;
 
 function FlowArrow() {
@@ -89,19 +89,19 @@ export function NotrixMemorySection() {
       <div className="mx-auto max-w-6xl">
         <div className="max-w-3xl">
           <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-secondary-700">
-            <Layers className="size-3.5" aria-hidden="true" /> Memory consolidation
+            <Layers className="size-3.5" aria-hidden="true" /> How memory stays current
           </p>
           <h2
             id="memory-title"
-            className="mt-4 text-balance text-3xl font-semibold tracking-[-0.015em] text-primary-950 sm:text-5xl"
+            className="mt-4 font-serif text-balance text-3xl font-normal leading-[1.08] tracking-[-0.02em] text-primary-950 sm:text-5xl"
           >
-            Raw facts in. Governed memory out.
+            Your team works in messy tools. Notrix keeps the truth clean.
           </h2>
           <p className="mt-5 text-base leading-7 text-neutral-600 sm:text-lg">
-            Every document, ticket, and Slack thread holds facts. In the
-            background, Notrix links related signals across tools, reconciles
-            contradictions, retires superseded claims, and turns verified records
-            into durable company memory.
+            Nobody has time to keep an internal wiki up to date by hand. As your
+            team messages in Slack, closes tickets, and edits documents, Notrix
+            connects the updates in the background, catches contradictions, and
+            asks an owner to approve what becomes official.
           </p>
         </div>
 
@@ -110,17 +110,17 @@ export function NotrixMemorySection() {
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200 px-5 py-4 sm:px-7">
             <h3 className="flex items-center gap-2 text-base font-semibold text-primary-950 sm:text-lg">
               <span className="size-2 rounded-full bg-secondary-500" aria-hidden="true" />
-              How Notrix reconciles company memory
+              From everyday work to approved company memory
             </h3>
             <span className="rounded-full border border-neutral-200 bg-neutral-50 px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-wide text-neutral-600">
-              AWS VPC · Automated
+              Runs automatically in your AWS
             </span>
           </div>
 
           <div className="grid items-stretch gap-2 p-5 sm:p-7 lg:grid-cols-[1fr_auto_1.05fr_auto_1.1fr] lg:gap-3">
             {/* 1. Raw signals */}
             <div className="flex flex-col rounded-2xl border border-neutral-200 bg-neutral-50 p-5">
-              <StageLabel number="01" label="Raw signals, as they arrive" />
+              <StageLabel number="01" label="Everyday updates" />
               <ul className="mt-4 space-y-2">
                 {rawFacts.map(([where, text]) => (
                   <li
@@ -143,10 +143,10 @@ export function NotrixMemorySection() {
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-300">
-                    02 · Reconciliation
+                    02 · Review &amp; reconcile
                   </span>
                   <span className="rounded border border-white/15 bg-white/10 px-2 py-0.5 font-mono text-[10px] text-blue-100">
-                    IN YOUR VPC
+                    IN YOUR AWS
                   </span>
                 </div>
 
@@ -170,7 +170,7 @@ export function NotrixMemorySection() {
 
               <div className="mt-4 flex items-center gap-2 border-t border-white/10 pt-3 font-mono text-[10.5px] text-blue-200/90">
                 <span className="size-1.5 rounded-full bg-emerald-400 motion-safe:animate-pulse" aria-hidden="true" />
-                <span>Append-only · Zero silent overwrites</span>
+                <span>Nothing overwritten silently · Full history kept</span>
               </div>
             </div>
 
@@ -178,7 +178,7 @@ export function NotrixMemorySection() {
 
             {/* 3. Governed memories */}
             <div className="flex flex-col rounded-2xl border border-neutral-200 bg-neutral-50 p-5">
-              <StageLabel number="03" label="Governed memory, with evidence" />
+              <StageLabel number="03" label="Ready for people & AI" />
               <ul className="mt-4 space-y-2.5">
                 {memories.map((item) => (
                   <li key={item.statement} className="rounded-xl border border-neutral-200 bg-white p-3.5">

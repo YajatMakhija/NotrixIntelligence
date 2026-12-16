@@ -125,9 +125,9 @@ export function NotrixSecurityPage() {
             <ShieldCheck className="size-3.5 text-secondary-700" aria-hidden="true" />
             <span>Security &amp; data ownership</span>
           </p>
-          <h1 className="mt-5 text-balance text-4xl font-semibold leading-[1.08] tracking-[-0.025em] text-neutral-950 sm:text-5xl">
+          <h1 className="mt-5 font-serif text-balance text-4xl font-normal leading-[1.06] tracking-[-0.02em] text-neutral-950 sm:text-[54px]">
             Your data. Your environment.
-            <span className="mt-1 block text-secondary-700">Your control.</span>
+            <span className="mt-1 block italic text-secondary-700">Your control.</span>
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-neutral-600 sm:text-lg">
             Security details should be concrete before your team connects a source. Notrix separates control from storage so your company knowledge stays inside your own AWS account.
@@ -168,7 +168,7 @@ export function NotrixSecurityPage() {
         <div className="mx-auto max-w-5xl">
           <div className="max-w-2xl">
             <p className={notrixEyebrowClass}>Architecture boundary</p>
-            <h2 className="mt-3 text-balance text-3xl font-semibold tracking-[-0.015em] text-primary-950 sm:text-4xl">
+            <h2 className="mt-3 font-serif text-balance text-3xl font-normal leading-[1.08] tracking-[-0.02em] text-primary-950 sm:text-4xl">
               Strict separation between control and storage.
             </h2>
           </div>
@@ -254,7 +254,7 @@ export function NotrixSecurityPage() {
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
               <p className={notrixEyebrowClass}>Security commitments</p>
-              <h2 className="mt-3 text-balance text-3xl font-semibold tracking-[-0.015em] text-primary-950 sm:text-4xl">
+              <h2 className="mt-3 font-serif text-balance text-3xl font-normal leading-[1.08] tracking-[-0.02em] text-primary-950 sm:text-4xl">
                 Concrete commitments before you connect a source.
               </h2>
             </div>
@@ -292,7 +292,7 @@ export function NotrixSecurityPage() {
           className="relative mx-auto max-w-4xl"
           innerClassName="bg-white/90 px-6 py-10 sm:px-12 sm:py-14"
         >
-          <h2 className="text-balance text-3xl font-semibold tracking-[-0.015em] text-primary-950 sm:text-4xl">
+          <h2 className="font-serif text-balance text-3xl font-normal leading-[1.08] tracking-[-0.02em] text-primary-950 sm:text-4xl">
             Reviewing Notrix for your security team?
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-neutral-600">

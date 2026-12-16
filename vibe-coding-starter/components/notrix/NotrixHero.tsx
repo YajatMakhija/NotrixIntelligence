@@ -38,18 +38,18 @@ export function NotrixHero() {
               New
             </span>
             <span>
-              Shared memory infrastructure<span className="hidden sm:inline"> for AI agents and humans</span>
+              Private company memory<span className="hidden sm:inline"> for teams and AI agents</span>
             </span>
           </motion.p>
           <motion.h1
             {...step(1)}
-            className="mt-7 text-4xl font-semibold leading-[1.08] tracking-[-0.025em] text-neutral-950 sm:text-5xl"
+            className="mt-7 font-serif text-[44px] font-normal leading-[1.04] tracking-[-0.025em] text-neutral-950 sm:text-[58px]"
           >
             <span className="block">Your company’s memory.</span>
-            <span className="mt-1.5 block text-secondary-700">Private to your cloud.</span>
+            <span className="mt-1 block italic text-secondary-700">Private to your cloud.</span>
           </motion.h1>
           <motion.p {...step(2)} className="mt-6 max-w-xl lg:max-w-[31rem] text-pretty text-base leading-6 text-neutral-600 sm:text-lg sm:leading-7">
-            Shared, cited memory for your team and AI agents — deployed inside your AWS account.
+            Connect Slack, docs, tickets, and wikis so your team and AI agents get accurate, cited answers inside your own AWS account.
           </motion.p>
           <motion.div {...step(3)} className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a href={notrixSignupUrl} className={`${notrixCtaClass} group transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0`}>
@@ -65,10 +65,10 @@ export function NotrixHero() {
             className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-neutral-200/80 pt-5 text-[11.5px] font-medium text-neutral-600"
           >
             {[
-              'Single-tenant AWS VPC',
-              'Zero data stored by Notrix',
-              'Bedrock or BYOK',
-              'MCP ready',
+              'Runs in your AWS',
+              'Zero data stored',
+              'Permission-aware',
+              'Slack, Web & MCP',
             ].map((item) => (
               <li key={item} className="inline-flex items-center gap-1.5">
                 <Check className="size-3.5 shrink-0 text-secondary-700" aria-hidden="true" />

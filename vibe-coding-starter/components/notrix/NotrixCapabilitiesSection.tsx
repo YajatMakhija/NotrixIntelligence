@@ -30,7 +30,7 @@ type CapabilityId = (typeof capabilities)[number]['id'];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const CYCLE_MS = 7500;
-const FIND_QUERY = 'in-VPC hybrid retrieval · ACL-filtered';
+const FIND_QUERY = 'customer data retention policy';
 const BEST_MATCH: RecordId = 'agreement';
 
 function SourceIcon({ discussion = false }: { discussion?: boolean }) {
@@ -148,15 +148,15 @@ function FindView({
       <div className="mb-2 mt-5 flex items-center justify-between text-xs text-neutral-500" aria-live="polite">
         <span>
           {searching
-            ? 'Searching connected VPC sources…'
+            ? 'Searching your connected tools…'
             : shown === 0
               ? 'Connected workspace sources'
               : done
-                ? 'Best match first: the approved record'
+                ? 'Best match first: the approved policy'
                 : 'Finding related records…'}
         </span>
         <span className="tabular-nums">
-          {shown} of {companyRecords.length} stages · 12 connectors
+          {shown} of {companyRecords.length} records · Permissions checked
         </span>
       </div>
 
@@ -234,7 +234,7 @@ function FindView({
 
       <div className="mt-auto flex items-center justify-between gap-3 pt-4">
         <p className="text-xs leading-relaxed text-neutral-500">
-          Select a record to inspect its original context.
+          Click any result to inspect its original source.
         </p>
         {done && (
           <button
@@ -281,7 +281,7 @@ function CapabilityView({
           Notrix
         </span>
         <span className="rounded-full bg-neutral-100 px-2.5 py-1 font-mono text-[11px] text-neutral-600">
-          AWS VPC · Runtime spec
+          Live workspace view
         </span>
       </div>
 
@@ -292,11 +292,11 @@ function CapabilityView({
       {view === 'history' && (
         <div className="flex flex-1 flex-col p-5 sm:p-7">
           <div>
-            <h4 className="text-lg font-medium text-primary-950">
-              Append-only memory lifecycle.
+            <h4 className="font-serif text-xl font-normal tracking-[-0.01em] text-primary-950">
+              How an answer becomes official.
             </h4>
             <p className="mt-2 text-sm leading-relaxed text-neutral-600">
-              Every record carries its ingestion stage, review status, and source lineage.
+              Drafts, chat threads, and approved policies stay separate so your team always knows what is current.
             </p>
           </div>
           <ol className="relative mt-6">
@@ -353,10 +353,10 @@ function CapabilityView({
                   </p>
                   <p className="mt-1 text-sm leading-relaxed text-neutral-600">
                     {index === 0
-                      ? 'Encrypted in your VPC with source ACLs attached at ingestion.'
+                      ? 'Indexed privately inside your AWS account with original file permissions attached.'
                       : index === 1
-                        ? 'Extracted from live channels and tickets; held until owner review.'
-                        : 'Approved by an owner, versioned, and linked to its verbatim passage.'}
+                        ? 'Picked up from team conversations and held until an owner confirms it.'
+                        : 'Approved by an owner, versioned, and linked directly to its exact source passage.'}
                   </p>
                 </div>
               </motion.li>
@@ -368,7 +368,7 @@ function CapabilityView({
             transition={{ duration: 0.35, delay: 0.45, ease: EASE }}
             className="mt-5 rounded-xl bg-neutral-50 p-4 text-sm leading-relaxed text-neutral-600"
           >
-            Unapproved discussions never silently overwrite an approved record. Prior revisions remain inspectable in audit history.
+            Casual discussions never silently overwrite an approved record. Every past revision stays available to inspect.
           </motion.p>
           <button
             type="button"
@@ -378,7 +378,7 @@ function CapabilityView({
             }}
             className="mt-6 inline-flex min-h-11 items-center gap-2 self-start rounded-sm text-sm font-medium text-secondary-700 hover:text-secondary-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-600"
           >
-            Inspect citation contract
+            Check the supporting source
             <ArrowRight className="size-4" aria-hidden="true" />
           </button>
         </div>
@@ -523,16 +523,15 @@ export function NotrixCapabilitiesSection() {
         <header className="grid gap-5 lg:grid-cols-2 lg:items-end lg:gap-16">
           <h2
             id="capabilities-title"
-            className="text-balance text-3xl font-medium leading-tight tracking-tight lg:text-4xl"
+            className="font-serif text-balance text-3xl font-normal leading-[1.08] tracking-[-0.02em] text-primary-950 sm:text-5xl"
           >
-            Connected knowledge.
-            <br />
-            Clearer company context.
+            Stop digging through Slack and old docs for the right answer.
           </h2>
           <p className="max-w-2xl text-base leading-relaxed text-neutral-600">
-            Bring approved documents and conversations into Notrix. Find
-            relevant information, follow the history behind decisions, and
-            inspect the sources supporting an answer.
+            Most company knowledge gets buried in chat threads, stale drafts, and
+            tools people forget to check. Notrix brings it together so anyone on
+            your team, or any AI agent, finds the current answer and the proof
+            behind it.
           </p>
         </header>
 
@@ -593,12 +592,12 @@ export function NotrixCapabilitiesSection() {
                 <div className="py-2 lg:col-span-2 lg:py-5">
                   <p className="text-xs font-medium text-neutral-500">
                     {activeIndex === 0
-                      ? 'Across connected sources'
+                      ? 'Step 1 · Search across your tools'
                       : activeIndex === 1
-                        ? 'From proposal to approval'
-                        : 'Back to the original record'}
+                        ? 'Step 2 · Track decisions over time'
+                        : 'Step 3 · Trust every answer'}
                   </p>
-                  <h3 className="mt-4 max-w-md text-balance text-2xl font-medium leading-snug tracking-tight sm:text-3xl">
+                  <h3 className="mt-4 max-w-md font-serif text-balance text-2xl font-normal leading-[1.15] tracking-[-0.015em] sm:text-[32px]">
                     {currentCapability.title}
                   </h3>
                   <p className="mt-4 max-w-md text-sm leading-7 text-neutral-600 sm:text-base">
@@ -606,14 +605,14 @@ export function NotrixCapabilitiesSection() {
                   </p>
                   <div className="mt-7 border-t border-neutral-200 pt-5">
                     <p className="text-xs font-medium text-neutral-500">
-                      How it works in your VPC
+                      What happens behind the scenes
                     </p>
                     <p className="mt-2 max-w-md text-sm leading-relaxed text-neutral-700">
                       {activeIndex === 0
-                        ? 'Select any stage on the right to inspect how sources, signals, and approved memories are structured.'
+                        ? 'Click any result on the right to see how Notrix ranks approved decisions above drafts and chat threads.'
                         : activeIndex === 1
-                          ? 'Every memory transitions through explicit review states with full revision history.'
-                          : 'Inspect the source passage, permissions check, and refusal guardrail returned on every answer.'}
+                          ? 'Every update moves through clear review stages, and older versions stay recorded for reference.'
+                          : 'Before showing an answer, Notrix checks that the source still exists and the reader still has access.'}
                     </p>
                     <dl className="mt-5 divide-y divide-neutral-200">
                       {currentCapability.facts.map(([label, value]) => (
